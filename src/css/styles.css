@@ -1,0 +1,32 @@
+/* 1. Utilities: variables, helper classes, fonts */
+@import url('./utils/variables.css');
+@import url('./utils/visually-hidden.css');
+@import url('./utils/font.css');
+
+/* 2. Reset */
+@import url('./base/reset.css');
+
+/* 3. Shared base styles */
+@import url('./base/common.css');
+@import url('./base/container.css');
+@import url('./base/section.css');
+
+/* 4. Sections, in page order */
+@import url('./header.css');
+@import url('./hero.css');
+@import url('./greetings.css');
+@import url('./about.css');
+@import url('./why.css');
+@import url('./methods.css');
+@import url('./teachers.css');
+@import url('./prices.css');
+@import url('./reviews.css');
+@import url('./trial.css');
+@import url('./footer.css');
+
+/* 5. Components built by JavaScript */
+@import url('./custom-select.css');
+@import url('./custom-cursor.css');
+
+/* 6. Animation (last: it builds on everything above) */
+@import url('./motion.css');

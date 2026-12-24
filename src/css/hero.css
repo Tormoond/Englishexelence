@@ -1,0 +1,467 @@
+/* Hero */
+.hero-section {
+  position: relative;
+  background: var(--bg-soft);
+  padding: clamp(32px, 5vw, 64px) 0 clamp(56px, 7vw, 96px);
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+.blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.blob-a {
+  width: 620px;
+  height: 620px;
+  left: -300px;
+  bottom: -340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(185, 236, 201, 0.55) 0%,
+    rgba(185, 236, 201, 0) 68%
+  );
+}
+
+.blob-b {
+  width: 560px;
+  height: 560px;
+  right: -220px;
+  top: -260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(185, 236, 201, 0.6) 0%,
+    rgba(185, 236, 201, 0) 68%
+  );
+}
+
+.hero-grid {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+
+.hero-section h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  font-size: clamp(2.25rem, 5.4vw, 3rem);
+}
+
+.lang-rotator {
+  display: inline-block;
+  vertical-align: -0.2em;
+  overflow: hidden;
+  height: 1.02em;
+  line-height: 1;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.2em;
+  letter-spacing: 0;
+  color: var(--green-btn);
+  padding-right: 4px;
+}
+
+.hero-sub {
+  color: var(--ink-2);
+  max-width: 30em;
+  font-size: 1.0625rem;
+  margin: 18px 0 26px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.hero-proof p {
+  display: grid;
+  line-height: 1.35;
+}
+
+.hero-proof strong {
+  font-size: 0.9375rem;
+}
+
+.hero-proof span {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.hero-visual {
+  position: relative;
+  justify-self: center;
+  aspect-ratio: 1 / 1.02;
+  width: min(88%, 360px);
+}
+
+.hero-shape {
+  position: absolute;
+  inset: 6% -2% -2% 6%;
+  z-index: 0;
+  background: var(--mint);
+  border-radius: 62% 38% 54% 46% / 48% 56% 44% 52%;
+  overflow: hidden;
+  transition: background-color 0.35s ease;
+}
+
+/* WebGL canvas sits inside the blob-clipped photo frame */
+.hero-photo {
+  position: absolute;
+  inset: 0 6% 6% 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 58% 42% 48% 52% / 52% 46% 54% 48%;
+  box-shadow: 0 30px 60px -30px rgba(23, 32, 27, 0.35);
+  transition: box-shadow 0.8s ease;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: opacity 0.45s ease;
+}
+
+/* calm ground while the portrait is still loading (not during the WebGL intro) */
+html:not(.hero-anim-pending) .hero-photo:not(.hero-img-hidden) {
+  background: var(--sage);
+}
+
+.hero-visual .hand-note {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: -6%;
+}
+
+.hand-arrow {
+  position: absolute;
+  left: -28px;
+  top: 17%;
+  width: 56px;
+  height: 48px;
+  color: var(--ink);
+  z-index: 2;
+}
+
+.spark-hero {
+  right: 2%;
+  top: -2%;
+  width: 46px;
+  height: 46px;
+  z-index: 2;
+}
+
+.hero-badge {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  right: -4px;
+  bottom: 6%;
+  padding: 10px 14px 10px 10px;
+}
+
+.hero-badge b {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--green-btn);
+  color: #fff;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  width: 40px;
+  height: 40px;
+}
+
+.hero-badge span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* faint dot texture that fades out toward the edges */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(23, 32, 27, 0.07) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 60% at 30% 40%,
+    #000 0%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 30% 40%,
+    #000 0%,
+    transparent 75%
+  );
+}
+
+/* speech bubbles around the portrait */
+.bubble {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--green-deep);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px -14px rgba(23, 32, 27, 0.35);
+  animation: bubbleFloat 6s ease-in-out infinite;
+  font-size: 0.875rem;
+  padding: 7px 13px;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+}
+
+.bubble-a {
+  left: 0;
+  top: 58%;
+}
+
+.bubble-a::after {
+  right: 20px;
+}
+
+.bubble-b {
+  background: var(--ink);
+  color: #fff;
+  animation-delay: -3s;
+  right: 2%;
+  top: 14%;
+}
+
+.bubble-b::after {
+  left: 20px;
+}
+
+/* before the intro starts: hide the photo and the outlines around it */
+html.hero-anim-pending .hero-photo img,
+html.hero-anim-pending .hero-visual .hero-shape,
+html.hero-anim-pending .hero-visual .hand-note,
+html.hero-anim-pending .hero-visual .hand-arrow,
+html.hero-anim-pending .hero-visual .spark-hero,
+html.hero-anim-pending .hero-visual .bubble,
+html.hero-anim-pending .hero-visual .hero-badge {
+  opacity: 0;
+}
+
+html.hero-anim-pending .hero-photo {
+  box-shadow: none;
+}
+
+.hero-photo .hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-photo.hero-img-hidden img {
+  opacity: 0;
+}
+
+.hero-photo.hero-img-hidden {
+  box-shadow: none;
+}
+
+.hero-shape.hero-shape-hidden {
+  background-color: transparent;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-splash {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  z-index: 1;
+  width: calc(100% + 180px);
+  height: calc(100% + 180px);
+  display: block;
+  pointer-events: none;
+}
+
+/* off-screen: stop infinite animations (saves battery and main-thread work) */
+.hero-section.is-paused .bubble {
+  animation-play-state: paused;
+}
+
+@media (max-width: 760px) {
+  .hero-visual {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-visual .hand-note {
+    font-size: 1.5rem;
+  }
+
+  .hand-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 641px) {
+  .hero-proof {
+    margin-top: 28px;
+  }
+
+  .hero-visual {
+    width: min(100%, 420px);
+  }
+
+  .bubble {
+    padding: 9px 16px;
+    font-size: 1rem;
+  }
+
+  .bubble-a {
+    left: -2%;
+    top: 54%;
+  }
+
+  .bubble-b {
+    right: 0;
+    top: 22%;
+  }
+}
+
+@media (min-width: 761px) {
+  .hero-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-visual .hand-note {
+    left: -8px;
+    top: -10%;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .hero-visual {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 961px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .hero-section h1 {
+    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  }
+
+  .hero-sub {
+    margin: 22px 0 32px;
+    font-size: 1.125rem;
+  }
+
+  .hero-proof {
+    margin-top: 36px;
+  }
+
+  .hero-visual {
+    width: min(100%, 520px);
+  }
+
+  .hero-visual .hand-note {
+    top: 4%;
+    left: -30px;
+  }
+
+  .hand-arrow {
+    left: 2px;
+  }
+
+  .hero-badge {
+    right: 0;
+    bottom: 14%;
+    padding: 12px 18px 12px 14px;
+  }
+
+  .hero-badge b {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (min-width: 1241px) {
+  .hero-visual .hand-note {
+    left: -64px;
+  }
+
+  .hand-arrow {
+    left: -28px;
+  }
+}
+
+@keyframes bubbleFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}

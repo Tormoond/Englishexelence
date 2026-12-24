@@ -1,0 +1,132 @@
+/* Why us */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.why-grid li {
+  text-align: left;
+  padding: 14px 0;
+}
+
+.why-grid .ic {
+  margin: 2px 0 0;
+}
+
+.why-grid h3 {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.why-grid p {
+  color: var(--ink-2);
+  max-width: 24em;
+  margin: 0;
+  font-size: 0.9063rem;
+}
+
+@media (max-width: 640px) {
+  .why-grid li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .why-grid .ic {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+  }
+
+  .why-grid li:first-child {
+    border-top: 0;
+  }
+
+  .why-grid .ic svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (min-width: 641px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .why-grid li {
+    padding: 30px 28px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.3s ease;
+  }
+
+  .why-grid .ic {
+    margin: 0 0 18px;
+    transition: background-color 0.3s ease;
+  }
+
+  .why-grid h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 8px;
+  }
+
+  .why-grid p {
+    font-size: 0.9375rem;
+    max-width: none;
+  }
+
+  .why-grid .ic svg {
+    transition: stroke 0.3s ease;
+  }
+
+  .why-grid li:nth-child(4n) {
+    border-right: 1px solid var(--line);
+  }
+
+  .why-grid li:nth-child(n + 5) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .why-grid li:hover {
+    background: var(--bg-soft);
+  }
+
+  .why-grid li:hover .ic {
+    background: var(--green-btn);
+  }
+
+  .why-grid li:hover .ic svg {
+    stroke: #fff;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .why-grid li:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .why-grid li:nth-child(n + 7) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 961px) {
+  .why-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .why-grid li:nth-child(4n) {
+    border-right: 0;
+  }
+
+  .why-grid li:nth-child(n + 5) {
+    border-bottom: 0;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "caveat",
+        "createdAt": "2026-12-24T12:20:13.378Z",
+        "reason": "PRODUCT.md Brand Commitments: handwritten accents (Caveat) are part of the brand voice"
+      }
+    ]
+  }
+}

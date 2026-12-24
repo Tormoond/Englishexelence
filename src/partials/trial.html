@@ -1,0 +1,190 @@
+<section class="section trial-section" id="trial" aria-labelledby="trial-title">
+  <div class="container">
+    <div class="trial-banner">
+      <div class="trial-info js-trial-info js-reveal" data-reveal-at="0.35">
+        <p class="hand-note hand-light js-trial-note" aria-hidden="true">
+          Start your <span class="script-word js-trial-note-word">language</span
+          ><br />journey today!
+        </p>
+        <h2 id="trial-title">Book your free trial lesson</h2>
+        <p>
+          In 30 minutes your teacher will check your level, talk about your
+          goals and suggest a plan. It is free and you are not signing up for
+          anything.
+        </p>
+        <ul class="trial-steps js-reveal" data-reveal-at="0.35">
+          <li><b>1</b>Leave your details</li>
+          <li data-placeholder>
+            <b>2</b
+            ><span class="step-reply js-step-reply"
+              >We reply within 24 hours</span
+            >
+          </li>
+          <li><b>3</b>Meet your teacher online</li>
+        </ul>
+      </div>
+
+      <!-- Connect the form: add action="https://formspree.io/f/YOUR_ID" to the tag below.
+           Until then nothing is sent and the form says so (see js/trial-form-handler.js). -->
+      <form class="trial-form" id="trial-form" method="post">
+        <p class="plan-pick js-plan-pick" hidden>
+          <span
+            >Interested in <strong></strong>. The trial comes first and is
+            free.</span
+          >
+          <button type="button">Remove</button>
+        </p>
+        <input type="hidden" name="plan" value="" />
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="e.g. Anna Svobodová"
+              required
+            />
+            <p class="err" id="f-name-err">
+              Enter your name, so we know who to ask for.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-lang">Language</label>
+            <select
+              class="js-custom-select"
+              id="f-lang"
+              name="language"
+              required
+            >
+              <option value="">Select a language</option>
+              <option>English</option>
+              <option>German</option>
+              <option>Czech</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>Italian</option>
+              <option>Chinese</option>
+              <option>Japanese</option>
+            </select>
+            <p class="err" id="f-lang-err">Choose the language to learn.</p>
+          </div>
+        </div>
+        <fieldset class="field field-tight">
+          <legend>How should we reply?</legend>
+          <div class="levels levels-4 js-choices">
+            <label
+              ><input type="radio" name="reply_by" value="Email" checked /><span
+                >Email</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="Phone call" /><span
+                >Phone call</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="WhatsApp" /><span
+                >WhatsApp</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="Telegram" /><span
+                >Telegram</span
+              ></label
+            >
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-contact">Your email, phone number or username</label>
+          <input id="f-contact" name="contact" type="text" required />
+          <p class="err" id="f-contact-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Student’s level <span class="opt">(optional)</span></legend>
+          <div class="levels levels-4 js-choices">
+            <label
+              ><input type="radio" name="level" value="Beginner" /><span
+                >Beginner</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Intermediate" /><span
+                >Intermediate</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Advanced" /><span
+                >Advanced</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Not sure" /><span
+                >Not sure</span
+              ></label
+            >
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-format">Lesson format</label>
+          <select class="js-custom-select" id="f-format" name="format">
+            <option>Not sure yet</option>
+            <option>Individual lessons</option>
+            <option>Group club</option>
+          </select>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label
+            >Leave this empty
+            <input name="_gotcha" type="text" tabindex="-1" autocomplete="off"
+          /></label>
+        </div>
+        <div class="form-status js-form-status" role="alert" hidden></div>
+        <!-- delete this noscript block once the form has an action: it then works without JavaScript too -->
+        <noscript
+          ><p class="form-status">
+            JavaScript is off, so this form cannot be sent yet. Write to
+            <a href="mailto:hello@lingvaexcellence.com"
+              >hello@lingvaexcellence.com</a
+            >
+            instead.
+          </p></noscript
+        >
+        <button class="btn btn-green btn-pill btn-lg btn-block" type="submit">
+          Book my free lesson
+        </button>
+        <p class="form-note">
+          By sending the form you agree to be contacted about your trial lesson.
+        </p>
+      </form>
+
+      <div class="trial-reply" id="trial-reply" hidden>
+        <p class="reply-hello">
+          <span data-reply="hello"></span>, <span data-reply="name"></span>!
+        </p>
+        <h3 tabindex="-1">
+          Your free <span data-reply="language"></span> trial is requested.
+        </h3>
+        <p class="reply-next" data-reply="next"></p>
+        <dl data-reply="list">
+          <div>
+            <dt>Level</dt>
+            <dd data-reply="level"></dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd data-reply="format"></dd>
+          </div>
+          <div>
+            <dt>Interested in</dt>
+            <dd data-reply="plan"></dd>
+          </div>
+        </dl>
+        <button class="btn btn-outline btn-pill" type="button">
+          Back to the form
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

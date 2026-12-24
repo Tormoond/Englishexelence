@@ -1,0 +1,315 @@
+/* Prices */
+.prices-section {
+  background: var(--bg-soft);
+}
+
+.price-switch-row {
+  display: flex;
+  justify-content: center;
+  margin: -12px 0 36px;
+}
+
+/* prices: the thumb slides, the figures count (price-switch-handler.js) */
+.price-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+}
+
+.price-switch button {
+  border: 0;
+  background: transparent;
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition: color 0.25s;
+}
+
+.price-switch button[aria-checked='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: none;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 24px 20px 20px;
+}
+
+.plan h3 {
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.plan-note {
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 26px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price .cur {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.price .amt {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-size: 2.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price .per {
+  color: var(--ink-3);
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.plan-total {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan .ticks {
+  flex: 1;
+  margin: 18px 0 22px;
+}
+
+.plan-featured {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.plan-featured .plan-note,
+.plan-featured .per,
+.plan-featured .plan-total {
+  color: #b7c4bc;
+}
+
+.plan-featured .ticks svg {
+  background: rgba(63, 191, 107, 0.22);
+  color: var(--mint);
+}
+
+.plan-badge {
+  background: var(--green-btn);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.price-foot {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.switch-thumb {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--ink);
+  transition:
+    transform 0.4s var(--ease),
+    width 0.4s var(--ease);
+}
+
+.price-switch.has-thumb button[aria-checked='true'] {
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .price-grid {
+    position: relative;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    max-width: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 6px var(--gutter) 10px;
+    scroll-padding: 0 var(--gutter);
+  }
+
+  .plan {
+    scroll-snap-align: center;
+  }
+
+  .price-grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .plan-note {
+    font-size: 0.875rem;
+  }
+
+  .price .per {
+    font-size: 0.8125rem;
+  }
+
+  .plan-badge {
+    align-self: flex-start;
+  }
+
+  .plan .ticks li {
+    font-size: 0.875rem;
+    gap: 8px;
+  }
+
+  .plan .btn {
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .plan-badge {
+    margin: 0;
+  }
+
+  .plan .btn {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 641px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .plan {
+    padding: 28px 24px 24px;
+  }
+
+  .price .amt {
+    font-size: 3rem;
+  }
+
+  .plan .ticks {
+    margin: 22px 0 30px;
+  }
+
+  .price-foot {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 760px) {
+  .price-grid {
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .price-grid {
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 761px) {
+  .price-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .plan {
+    padding: 26px 18px 20px;
+  }
+
+  .price .amt {
+    font-size: 2.75rem;
+  }
+
+  .plan-badge {
+    top: 20px;
+    right: 20px;
+    position: static;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .price-grid {
+    max-width: none;
+  }
+
+  .plan-badge {
+    margin-bottom: 10px;
+  }
+
+  .plan .btn {
+    white-space: normal;
+  }
+}
+
+@media (min-width: 961px) {
+  .price-grid {
+    gap: 28px;
+  }
+
+  .plan {
+    border-radius: var(--radius-xl);
+    padding: 34px 30px 30px;
+  }
+
+  .plan h3 {
+    font-size: 1.3125rem;
+  }
+
+  .price .cur {
+    font-size: 1.5rem;
+  }
+
+  .price .amt {
+    font-size: 3.5rem;
+  }
+
+  .price .per {
+    margin-left: 6px;
+  }
+
+  .plan-badge {
+    position: absolute;
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
+    <title>Lingvaexcellence. — Online language school</title>
+    <meta
+      name="description"
+      content="Online lessons in English, German, Czech, Spanish, French, Italian, Chinese and Japanese. Listening, reading, grammar and conversation clubs with experienced teachers. Book a free trial lesson."
+    />
+    <link
+      rel="preload"
+      href="./fonts/woff2/manrope-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      /* hero intro (js/hero-intro-animation.js): hide the hero visual before first paint, only when motion is allowed.
+         Safety net: if the WebGL intro has not started within 4s, show the static hero. */
+      (function () {
+        if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          return;
+        /* skip the WebGL intro where it costs more than it gives: Save-Data, slow networks, low memory */
+        var c = navigator.connection || {};
+        if (
+          c.saveData ||
+          /(^|-)2g|3g/.test(c.effectiveType || '') ||
+          (navigator.deviceMemory && navigator.deviceMemory < 4)
+        )
+          return;
+        var r = document.documentElement;
+        r.classList.add('hero-anim-pending');
+        setTimeout(function () {
+          if (!window.__heroAnimStarted)
+            r.classList.remove('hero-anim-pending');
+        }, 4000);
+      })();
+    </script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <load src="partials/header.html" />
+    <main>
+      <load src="partials/hero.html" />
+      <load src="partials/greetings.html" />
+      <load src="partials/about.html" />
+      <load src="partials/why.html" />
+      <load src="partials/methods.html" />
+      <load src="partials/teachers.html" />
+      <load src="partials/prices.html" />
+      <load src="partials/reviews.html" />
+      <load src="partials/trial.html" />
+    </main>
+    <load src="partials/footer.html" />
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

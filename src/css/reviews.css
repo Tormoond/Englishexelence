@@ -1,0 +1,162 @@
+.carousel {
+  position: relative;
+}
+
+.review-track {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  outline-offset: 6px;
+  --per: 2;
+  --gap: 14px;
+  grid-auto-columns: 86%;
+  scroll-snap-type: x mandatory;
+  padding: 6px var(--gutter) 18px;
+}
+
+.review-track::-webkit-scrollbar {
+  display: none;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px 22px;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+  scroll-snap-align: center;
+  box-shadow: none;
+  position: relative;
+}
+
+.review:hover {
+  box-shadow: var(--shadow);
+}
+
+.review img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review blockquote {
+  margin: 0;
+  font-size: 0.9688rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.review figcaption {
+  display: grid;
+  line-height: 1.35;
+}
+
+.review figcaption strong {
+  font-size: 0.9375rem;
+}
+
+.review figcaption span {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #e0a526;
+}
+
+.stars svg {
+  width: 15px;
+  height: 15px;
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.car-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.car-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #cdd6d0;
+  cursor: pointer;
+  transition:
+    width 0.35s var(--ease),
+    background-color 0.25s;
+}
+
+.car-dots button[aria-selected='true'] {
+  width: 26px;
+  background: var(--green-btn);
+}
+
+/* quote mark inside the card (the carousel track clips anything above the cards) */
+.review::before {
+  content: '\201C';
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--hand);
+  font-weight: 700;
+  color: var(--mint);
+  font-size: 4.5rem;
+  right: 16px;
+  top: 20px;
+  line-height: 0.55;
+}
+
+@media (max-width: 640px) {
+  .review-track {
+    margin: 0 calc(var(--gutter) * -1);
+    scroll-padding: 0 var(--gutter);
+  }
+}
+
+@media (min-width: 641px) {
+  .review-track {
+    grid-auto-columns: calc(
+      (100% - (var(--per) - 1) * var(--gap)) / var(--per)
+    );
+    padding: 6px 2px 18px;
+    --gap: 18px;
+  }
+
+  .review {
+    scroll-snap-align: start;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .review::before {
+    right: 22px;
+    font-size: 5.5rem;
+  }
+}
+
+@media (min-width: 961px) {
+  .review-track {
+    --per: 3;
+    --gap: 24px;
+  }
+}

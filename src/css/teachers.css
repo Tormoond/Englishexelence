@@ -1,0 +1,244 @@
+/* Teachers */
+.teacher-grid {
+  align-items: start;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.teacher {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.45s var(--ease),
+    box-shadow 0.3s;
+  background: #fff;
+}
+
+.teacher:hover {
+  box-shadow: var(--shadow);
+}
+
+.teacher img {
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+  aspect-ratio: 4 / 3.3;
+}
+
+.teacher:hover img {
+  transform: none;
+}
+
+.teacher-body {
+  padding: 22px 24px 26px;
+}
+
+.teacher-langs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.teacher-langs span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-deep);
+}
+
+.teacher h3 {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.teacher p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.deck-nav {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  display: flex;
+}
+
+.deck-count {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-count b {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .teacher-grid {
+    grid-template-areas: 'deck';
+    justify-items: center;
+    padding: 0 0 34px;
+    position: relative;
+  }
+
+  .teacher {
+    grid-area: deck;
+    width: min(100%, 330px);
+    align-self: start;
+    transform-origin: 50% 100%;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 18px 40px -24px rgba(23, 32, 27, 0.45);
+    border: 1px solid var(--line);
+  }
+
+  .teacher img {
+    pointer-events: none;
+  }
+
+  .teacher[data-pos='0'] {
+    z-index: 5;
+    transform: none;
+    cursor: grab;
+  }
+
+  .teacher[data-pos='1'] {
+    z-index: 4;
+    transform: translateY(16px) scale(0.95) rotate(-3.5deg);
+    pointer-events: none;
+  }
+
+  .teacher[data-pos='2'] {
+    z-index: 3;
+    transform: translateY(30px) scale(0.9) rotate(3.5deg);
+    pointer-events: none;
+  }
+
+  .teacher[data-pos='3'] {
+    z-index: 2;
+    transform: translateY(40px) scale(0.86);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .teacher.is-dragging {
+    transition: none;
+    cursor: grabbing;
+  }
+
+  .teacher.fly-left {
+    transform: translateX(-125%) rotate(-14deg) !important;
+    opacity: 0;
+  }
+
+  .teacher.fly-right {
+    transform: translateX(125%) rotate(14deg) !important;
+    opacity: 0;
+  }
+
+  .teacher.enter {
+    transition: none;
+    transform: translateX(-125%) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 960px) {
+}
+
+@media (min-width: 641px) {
+  .teacher-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-bottom: 40px;
+  }
+
+  .teacher:nth-child(3n + 2) {
+    transform: translateY(40px);
+  }
+
+  .teacher {
+    background: var(--bg-soft);
+    transition: box-shadow 0.3s var(--ease);
+  }
+
+  .teacher img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .teacher:hover img {
+    transform: scale(1.03);
+  }
+
+  .teacher-body {
+    padding: 16px 16px 18px;
+  }
+
+  .teacher-langs span {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+  }
+
+  .teacher h3 {
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+  }
+
+  .teacher p {
+    font-size: 0.875rem;
+  }
+
+  .deck-nav {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .teacher p {
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 961px) {
+  .teacher-grid {
+    gap: 28px;
+    padding-bottom: 72px;
+  }
+
+  .teacher:nth-child(3n + 2) {
+    transform: translateY(72px);
+  }
+
+  .teacher img {
+    aspect-ratio: 16 / 15;
+  }
+
+  .teacher-body {
+    padding: 22px 24px 26px;
+  }
+
+  .teacher-langs span {
+    font-size: 0.8125rem;
+    padding: 4px 12px;
+  }
+
+  .teacher h3 {
+    font-size: 1.3125rem;
+    margin-bottom: 8px;
+  }
+
+  .teacher p {
+    font-size: 0.9375rem;
+  }
+}

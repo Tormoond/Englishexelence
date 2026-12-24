@@ -1,0 +1,126 @@
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--green-btn);
+  transition: opacity 0.25s ease;
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--green);
+  background: rgba(63, 191, 107, 0);
+  transition:
+    opacity 0.25s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+html.cursor-shown .dot,
+html.cursor-shown .ring {
+  opacity: 1;
+}
+
+/* hover over links & buttons: ring wraps the element (size set in JS), dot hides, hand appears */
+html.cursor-hover .ring {
+  border-width: 2px;
+  background: rgba(63, 191, 107, 0.06);
+  box-shadow: 0 6px 18px -8px rgba(28, 127, 70, 0.4);
+}
+
+html.cursor-shown.cursor-hover .dot {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.hand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.hand svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 4px rgba(23, 32, 27, 0.28));
+  transform-origin: 9px 2px;
+  scale: 0.4;
+  rotate: -12deg;
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html.cursor-shown.cursor-hover .hand {
+  opacity: 1;
+}
+
+html.cursor-hover .hand svg {
+  scale: 1;
+  rotate: 0deg;
+}
+
+html.cursor-hover.cursor-down .hand svg {
+  scale: 0.86;
+}
+
+html.cursor-text .hand {
+  opacity: 0 !important;
+}
+
+/* text fields keep the native text caret */
+html.cursor-text .dot,
+html.cursor-text .ring {
+  opacity: 0;
+}
+
+/* cursor: none on body (children too, otherwise links/buttons show the native pointer) */
+html.has-cursor body,
+html.has-cursor body * {
+  cursor: none !important;
+}
+
+html.has-cursor input:not([type='radio']):not([type='checkbox']),
+html.has-cursor textarea {
+  cursor: text !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dot,
+  .ring,
+  .hand {
+    display: none;
+  }
+}

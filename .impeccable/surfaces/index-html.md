@@ -1,7 +1,7 @@
 ---
 version: 1
 slug: "index-html"
-primary_target: "index.html"
+primary_target: "src/index.html"
 related_targets: []
 ---
 

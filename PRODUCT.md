@@ -8,8 +8,8 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS (user choice). No build step, no framework, no backend.
-Files: `index.html`, `styles.css`, `script.js`, self-hosted fonts in `assets/fonts/`.
+HTML/CSS/JS built with Vite (user choice), laid out by the rules in `structure.md`. No framework, no backend.
+Files: `src/index.html` (shell), `src/partials/` (one file per section), `src/css/`, `src/js/` (one behaviour per file), `src/img/`, self-hosted fonts in `src/fonts/woff2/`. Commands: `npm run dev`, `npm run build`.
 `Cursors-variants.html` is a separate, reusable custom-cursor library + playground (not part of the shipped page).
 
 ## Users
@@ -33,7 +33,7 @@ One school, eight languages: English, German, Czech, Spanish, French, Italian, C
 ## Capabilities and Constraints
 
 - Lessons are 50 minutes; the free trial lesson is 30 minutes (level check, goals, plan).
-- Trial sign-up form: name, email, optional phone, language, format, level. Front-end validation only; **no backend yet** — submissions are not sent anywhere until a form service/back end is connected.
+- Trial sign-up form (`src/js/trial-form-handler.js`): name, language and one contact are required; the visitor chooses the reply channel (email, phone call, WhatsApp, Telegram). Level and format are optional. Clicking a price plan carries the plan and format into the form. Requests go to the school's inbox through a form service (user decision); **not connected yet**: until the form has an `action`, nothing is sent and the form says so.
 - Pricing shown per 50-minute lesson, switchable Individual / Group club: single lesson, 10-lesson pack, 20-lesson pack. The figures (€25/22/19 individual, €12/10/9 group) are placeholders chosen for the page, **not confirmed by the user**.
 - Must stay fast on mobile: self-hosted WOFF2 fonts, modern image formats with responsive sizes, deferred script. Keep new assets in that pattern.
 - Motion (scroll reveals, parallax, carousel, card-shuffle deck, custom cursor) must respect `prefers-reduced-motion`; the custom cursor is mouse-only and never appears on touch devices.

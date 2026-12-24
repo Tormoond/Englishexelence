@@ -1,0 +1,137 @@
+.greetings-section {
+  position: relative;
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.greetings-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(40px, 8vw, 120px);
+  z-index: 1;
+  pointer-events: none;
+  left: 0;
+  background: linear-gradient(90deg, var(--ink), rgba(23, 32, 27, 0));
+}
+
+.greetings-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(40px, 8vw, 120px);
+  z-index: 1;
+  pointer-events: none;
+  right: 0;
+  background: linear-gradient(-90deg, var(--ink), rgba(23, 32, 27, 0));
+}
+
+.greet-track {
+  display: flex;
+  width: max-content;
+  animation: greetScroll 46s linear infinite;
+  will-change: transform;
+}
+
+.greetings-section:hover .greet-track,
+.greetings-section:focus-within .greet-track {
+  animation-play-state: paused;
+}
+
+.greet-list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.greet-list li {
+  display: flex;
+  align-items: center;
+}
+
+.greet-list li::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  margin: 0 clamp(20px, 3vw, 40px);
+  flex: none;
+}
+
+.greet-list a {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 6px 4px;
+  border-radius: 10px;
+  color: #fff;
+  gap: 8px;
+}
+
+.greet-list a:focus-visible {
+  outline-color: var(--mint);
+}
+
+.g-word {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  transition: color 0.25s ease;
+}
+
+.g-lang {
+  font-weight: 600;
+  color: var(--mint);
+  font-size: 0.8125rem;
+}
+
+.greet-list a:hover .g-word {
+  color: var(--mint);
+}
+
+.greetings-section.is-paused .greet-track {
+  animation-play-state: paused;
+}
+
+@media (min-width: 641px) {
+  .greetings-section {
+    padding: 20px 0;
+  }
+
+  .greet-list a {
+    gap: 12px;
+  }
+
+  .g-lang {
+    font-size: 0.875rem;
+  }
+}
+
+@keyframes greetScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greet-track {
+    animation: none;
+    width: auto;
+    overflow-x: auto;
+    padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  .greet-list[aria-hidden='true'] {
+    display: none;
+  }
+  .bubble {
+    animation: none;
+  }
+}

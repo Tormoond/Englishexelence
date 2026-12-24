@@ -1,0 +1,24 @@
+:root {
+  --ink: #17201b;
+  --ink-2: #4a554f;
+  --ink-3: #6b766f;
+  --line: #e3e7e4;
+  --bg: #ffffff;
+  --bg-soft: #f4f6f4;
+  --green: #3fbf6b;
+  --green-press: #166a3a;
+  --green-btn: #1c7f46;
+  --green-deep: #1f7a43;
+  --green-tint: #e7f7ec;
+  --mint: #b9ecc9;
+  --sage: #eef3ef;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius: 12px;
+  --shadow: 0 10px 30px -12px rgba(23, 32, 27, 0.18);
+  --shadow-soft: 0 6px 24px -10px rgba(23, 32, 27, 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --wrap: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --hand: 'Caveat', 'Segoe Print', cursive;
+}

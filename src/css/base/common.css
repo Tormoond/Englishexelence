@@ -1,0 +1,281 @@
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Shared icon circle */
+.ic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  flex: none;
+}
+
+.ic svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--green-deep);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-pill {
+  border-radius: 999px;
+}
+
+.btn-sm {
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 0.9375rem;
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 0 36px;
+  font-size: 1.0625rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-green {
+  background: var(--green-btn);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(28, 127, 70, 0.9);
+}
+
+.btn-green:hover {
+  background: var(--green-press);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -14px rgba(23, 32, 27, 0.55);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-dark:hover {
+  background: #2b3830;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -14px rgba(23, 32, 27, 0.55);
+}
+
+/* after the hover rules, so a pressed button goes down */
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: #fff;
+  border-color: var(--line);
+  padding-left: 8px;
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-outline {
+  border-color: var(--line);
+  background: #fff;
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+.btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.play-dot {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+
+.play-dot svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+}
+
+.btn-ghost:hover .play-dot svg {
+  transform: none;
+}
+
+.avatars {
+  display: flex;
+  flex: none;
+}
+
+.avatars img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-soft);
+  object-fit: cover;
+}
+
+.avatars img + img {
+  margin-left: -12px;
+}
+
+.hand-note {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ink);
+  transform: rotate(-8deg);
+}
+
+.ticks li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 6px 0;
+  font-weight: 500;
+}
+
+.ticks svg {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-deep);
+  margin-top: 1px;
+}
+
+.btn.is-sending {
+  background: var(--green-press);
+  cursor: progress;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.car-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+.car-btn:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.car-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.car-btn-prev svg {
+  transform: rotate(180deg);
+}
+
+.car-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* Handwritten words that change: js/rewrite-word.js */
+.script-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* the old word is wiped away, then the new one is written from left to right */
+.script-word.out {
+  animation: wordOut 0.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.script-word.in {
+  animation: wordIn 0.75s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+}
+
+@keyframes wordOut {
+  from {
+    clip-path: inset(-20% -10% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% 110%);
+  }
+}
+
+@keyframes wordIn {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% 0);
+  }
+}

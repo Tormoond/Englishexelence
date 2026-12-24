@@ -1,0 +1,682 @@
+/* Trial banner */
+.trial-section {
+  padding: 0 0 clamp(64px, 8vw, 112px);
+}
+
+/* Let dropdowns escape the banner; draw the green blob as a background instead */
+.trial-banner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  color: #fff;
+  isolation: isolate;
+  border-radius: 22px;
+  gap: 26px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px 16px 16px;
+  overflow: visible;
+  background: var(--ink);
+}
+
+.trial-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  left: -140px;
+  bottom: -200px;
+  background: var(--green-btn);
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  opacity: 0.55;
+  display: none;
+}
+
+.hand-light {
+  color: var(--mint);
+  margin-bottom: 18px;
+  transform: rotate(-4deg);
+  transform-origin: left;
+  font-size: 1.625rem;
+}
+
+.trial-info h2 {
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.trial-info > p:not(.hand-note) {
+  color: #d3ddd7;
+  max-width: 30em;
+  margin: 14px auto 24px;
+  font-size: 0.9375rem;
+}
+
+/* a small line joins the three steps: they happen in this order */
+.trial-steps {
+  display: grid;
+  gap: 22px;
+}
+
+.trial-steps li {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 12px;
+  position: relative;
+}
+
+.trial-steps b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--ink);
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.trial-form {
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 20px 14px;
+}
+
+.field {
+  margin: 0 0 16px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+.opt {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.field input[type='text'],
+.field input[type='email'],
+.field input[type='tel'] {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  caret-color: var(--green-btn);
+}
+
+.field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  caret-color: var(--green-btn);
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9.5l6 6 6-6' fill='none' stroke='%2317201b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 20px;
+}
+
+.field input::placeholder {
+  color: #67726b;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: #c5cdc8;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--green-btn);
+  box-shadow: 0 0 0 4px rgba(28, 127, 70, 0.16);
+}
+
+.err {
+  display: none;
+  color: #c0392b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.field.has-error input,
+.field.has-error select {
+  border-color: #c0392b;
+}
+
+.field.has-error .err {
+  display: block;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  position: relative;
+  isolation: isolate;
+}
+
+.levels label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.levels input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.levels span {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+  height: 44px;
+  font-size: 0.75rem;
+}
+
+.levels label:hover span {
+  border-color: #c5cdc8;
+}
+
+.levels input:checked + span {
+  border-color: var(--green-btn);
+  background: var(--green-tint);
+  color: var(--green-deep);
+}
+
+/* one frame travels between the tiles (js/choice-ring-handler.js) */
+.levels .choice-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  height: auto;
+  border-color: var(--green-btn);
+  background: var(--green-tint);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.4s var(--ease),
+    width 0.4s var(--ease),
+    opacity 0.2s;
+}
+
+.levels .choice-ring.is-shown {
+  opacity: 1;
+}
+
+.levels.has-ring input:checked + span {
+  border-color: transparent;
+  background: transparent;
+}
+
+.levels input:focus-visible + span {
+  outline: 3px solid var(--green-btn);
+  outline-offset: 2px;
+}
+
+.form-note {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* reply method and level: four choices, two by two when narrow */
+.levels-4 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.levels-4 span {
+  padding: 0 4px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.field-tight {
+  margin-bottom: 10px;
+}
+
+/* plan carried over from the price list */
+.plan-pick {
+  display: flex;
+  align-items: center;
+  margin: 0 0 16px;
+  border-radius: var(--radius);
+  background: var(--green-tint);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  justify-content: center;
+  padding: 12px 14px 6px;
+  text-align: center;
+  gap: 2px 12px;
+}
+
+.plan-pick[hidden] {
+  display: none;
+}
+
+.plan-pick button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--green-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plan-pick button:hover {
+  background: #fff;
+}
+
+/* the request is on its way: someone is typing */
+.typing {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 2px;
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* honeypot for bots */
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* not sent: says what happened and offers another way */
+.form-status {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1.5px solid #c0392b;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+.form-status strong {
+  display: block;
+  color: #c0392b;
+}
+
+.form-status p {
+  color: var(--ink-2);
+}
+
+.form-status a {
+  display: inline-block;
+  padding: 6px 0 2px;
+  font-weight: 700;
+  color: var(--green-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the reply that takes the form's place */
+.trial-form[hidden],
+.trial-reply[hidden] {
+  display: none;
+}
+
+.trial-reply {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+
+.reply-hello {
+  max-width: 100%;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1.05;
+  color: var(--green-btn);
+  overflow-wrap: anywhere;
+  rotate: -2deg;
+  transform-origin: 50% 100%;
+}
+
+.reply-hello.is-long {
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+}
+
+.trial-reply h3 {
+  margin-top: 18px;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+}
+
+.trial-reply h3:focus {
+  outline: none;
+}
+
+/* the name on its way from the field to the greeting */
+.flying-name {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  font-weight: 500;
+  line-height: 1;
+  white-space: pre;
+  color: var(--ink);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.reply-next {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.reply-next strong {
+  color: var(--ink);
+}
+
+.trial-reply dl {
+  width: 100%;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.trial-reply dl[hidden],
+.trial-reply dl div[hidden] {
+  display: none;
+}
+
+.trial-reply dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.trial-reply dt {
+  color: var(--ink-2);
+}
+
+.trial-reply dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.trial-reply .btn {
+  margin-top: 28px;
+}
+
+/* step 1 is ticked off once the request is in */
+.trial-info.is-sent .trial-steps li:first-child b {
+  color: transparent;
+  background: var(--mint)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2317201b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+}
+
+.trial-steps li + li::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  width: 2px;
+  height: 22px;
+  background: var(--mint);
+  transform-origin: 50% 0;
+  left: 15px;
+}
+
+@media (max-width: 640px) {
+  .trial-section {
+    padding-bottom: 48px;
+  }
+
+  .trial-banner {
+    text-align: center;
+    justify-items: stretch;
+  }
+
+  .trial-steps {
+    text-align: left;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .trial-form {
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .field label,
+  .field legend {
+    text-align: center;
+    width: 100%;
+  }
+
+  .field input[type='text'],
+  .field input[type='email'],
+  .field input[type='tel'] {
+    text-align: center;
+  }
+
+  .field select {
+    text-align: center;
+    text-align-last: center;
+    padding-left: 44px;
+  }
+
+  .err {
+    text-align: center;
+  }
+
+  .plan-pick {
+    flex-wrap: wrap;
+  }
+
+  .trial-reply {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .trial-info {
+    text-align: center;
+    min-width: 0;
+  }
+
+  .trial-info .hand-light {
+    transform: rotate(-4deg);
+    transform-origin: center;
+    margin-bottom: 12px;
+  }
+
+  .trial-section .container {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .trial-steps li {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 361px) {
+  .trial-info h2 {
+    font-size: 1.75rem;
+  }
+
+  .trial-info > p:not(.hand-note) {
+    font-size: 1.0625rem;
+  }
+
+  .levels {
+    gap: 8px;
+  }
+
+  .levels span {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 361px) and (max-width: 640px) {
+  .trial-steps li {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .trial-banner {
+    gap: clamp(32px, 5vw, 64px);
+    border-radius: var(--radius-xl);
+    padding: clamp(28px, 5vw, 56px);
+    grid-template-columns: 1fr;
+    background:
+      radial-gradient(
+        circle at 8% 112%,
+        rgba(28, 127, 70, 0.55) 0 160px,
+        transparent 161px
+      ),
+      var(--ink);
+  }
+
+  .hand-light {
+    font-size: 2rem;
+  }
+
+  .trial-info h2 {
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  }
+
+  .trial-info > p:not(.hand-note) {
+    margin: 16px 0 28px;
+  }
+
+  .trial-steps li {
+    gap: 14px;
+  }
+
+  .trial-steps b {
+    width: 36px;
+    height: 36px;
+  }
+
+  .trial-form {
+    padding: clamp(22px, 3vw, 32px);
+  }
+
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .levels span {
+    height: 46px;
+    font-size: 0.9375rem;
+  }
+
+  .form-note {
+    margin-top: 12px;
+  }
+
+  .levels-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .plan-pick {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 16px;
+    text-align: left;
+  }
+
+  .form-status {
+    text-align: left;
+  }
+
+  .trial-reply {
+    align-items: flex-start;
+  }
+
+  .reply-hello {
+    transform-origin: 0 100%;
+  }
+
+  .trial-steps li + li::before {
+    left: 17px;
+  }
+}
+
+@media (min-width: 961px) {
+  .trial-banner {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
