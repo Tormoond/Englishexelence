@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Lingvaexcellence.",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#17201b", "tonalRamp": ["#0d1310", "#17201b", "#2a362f", "#4a554f", "#6b766f", "#9aa49e", "#c5cdc8", "#eef1ef"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#4a554f", "tonalRamp": ["#1d2420", "#2f3832", "#4a554f", "#5f6a63", "#7d8781", "#a3aca6", "#cbd1cd", "#eef1ef"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#6b766f", "tonalRamp": ["#222a25", "#3a443e", "#525d56", "#6b766f", "#8a948e", "#abb3ae", "#ced4d0", "#f0f2f1"] },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#e3e7e4", "tonalRamp": ["#2a312d", "#4a524d", "#6f7872", "#9aa39d", "#c5cdc8", "#e3e7e4", "#eef1ef", "#f8f9f8"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#2a312d", "#4a524d", "#6f7872", "#9aa39d", "#c5cdc8", "#e3e7e4", "#f4f6f4", "#ffffff"] },
+      "paper-soft": { "role": "neutral", "displayName": "Paper Soft", "canonical": "#f4f6f4", "tonalRamp": ["#2a312d", "#4a524d", "#6f7872", "#9aa39d", "#c5cdc8", "#e3e7e4", "#f4f6f4", "#fafbfa"] },
+      "leaf-green": { "role": "primary", "displayName": "Leaf Green", "canonical": "#3fbf6b", "tonalRamp": ["#0e3a1f", "#166a3a", "#1f7a43", "#2a9b55", "#3fbf6b", "#7fd69c", "#b9ecc9", "#e7f7ec"] },
+      "button-green": { "role": "primary", "displayName": "Button Green", "canonical": "#1c7f46", "tonalRamp": ["#0b2e19", "#124f2c", "#166a3a", "#1c7f46", "#2f9c5c", "#6fc290", "#b2e0c4", "#e7f7ec"] },
+      "button-green-press": { "role": "primary", "displayName": "Button Green Press", "canonical": "#166a3a", "tonalRamp": ["#082715", "#0f4526", "#166a3a", "#1c7f46", "#2f9c5c", "#6fc290", "#b2e0c4", "#e7f7ec"] },
+      "deep-green": { "role": "secondary", "displayName": "Deep Green", "canonical": "#1f7a43", "tonalRamp": ["#0b2c18", "#134b2a", "#1f7a43", "#2a9b55", "#4fb877", "#87d1a2", "#bfe8cd", "#e7f7ec"] },
+      "green-tint": { "role": "secondary", "displayName": "Green Tint", "canonical": "#e7f7ec", "tonalRamp": ["#0e3a1f", "#1f7a43", "#3fbf6b", "#7fd69c", "#b9ecc9", "#d3f2dd", "#e7f7ec", "#f5fcf7"] },
+      "mint": { "role": "secondary", "displayName": "Mint Highlighter", "canonical": "#b9ecc9", "tonalRamp": ["#0e3a1f", "#1f7a43", "#3fbf6b", "#7fd69c", "#b9ecc9", "#d3f2dd", "#e7f7ec", "#f5fcf7"] },
+      "error-red": { "role": "tertiary", "displayName": "Error Red", "canonical": "#c0392b", "tonalRamp": ["#3d110c", "#6e1f17", "#9a2c21", "#c0392b", "#d9685c", "#e99a91", "#f4c9c4", "#fcefed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline on the photo card and the Why-us intro (800 there)." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; panel titles step down to clamp(1.5rem, 2.6vw, 2.125rem)." },
+      "title": { "displayName": "Title", "purpose": "Teacher and plan names." },
+      "body": { "displayName": "Body", "purpose": "Running text; intros at 1.0625-1.1875rem in Ink 2." },
+      "label": { "displayName": "Label", "purpose": "Nav links, chips, tags, form labels, badges. Sentence case." }
+    },
+    "shadows": [
+      { "name": "ambient", "value": "0 10px 30px -12px rgba(23, 32, 27, .18)", "purpose": "Demo panels, scroll-down button, teacher card hover." },
+      { "name": "form-lift", "value": "0 30px 60px -30px rgba(10, 50, 25, .5)", "purpose": "White form card on the green band." },
+      { "name": "button-glow", "value": "0 8px 20px -10px rgba(31, 138, 76, .8)", "purpose": "Primary green button only." },
+      { "name": "dropdown", "value": "0 20px 30px -20px rgba(23,32,27,.25)", "purpose": "Mobile nav sheet." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Shared ease for state changes, tab panels, word rotation, image zoom." },
+      { "name": "duration-state", "value": ".2s", "purpose": "Hover, border and fill changes on controls." },
+      { "name": "duration-enter", "value": ".5s", "purpose": "Methods panel entrance (fade + 12px rise) and hero word slide-in (.55s)." },
+      { "name": "duration-zoom", "value": ".6s", "purpose": "Teacher photo scale 1.03 on hover." },
+      { "name": "reduced-motion", "value": "animation/transition .01ms", "purpose": "All motion collapses under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "header-compact", "value": "1100px" },
+      { "name": "tablet", "value": "960px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: Book a free trial.",
+      "html": "<button class=\"ds-btn-primary\">Book a free trial</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 12px; border: 1.5px solid transparent; background: #1c7f46; color: #fff; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(31, 138, 76, .8); transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover { background: #166a3a; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Secondary filled action on light grounds.",
+      "html": "<button class=\"ds-btn-dark\">Choose plan</button>",
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 12px; border: 1.5px solid transparent; background: #17201b; color: #fff; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s; } .ds-btn-dark:hover { background: #2a362f; } .ds-btn-dark:active { transform: translateY(1px); } .ds-btn-dark:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Quiet action on white or soft grey.",
+      "html": "<button class=\"ds-btn-outline\">Choose plan</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 12px; border: 1.5px solid #e3e7e4; background: #fff; color: #17201b; font-family: Manrope, system-ui, sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: border-color .2s; } .ds-btn-outline:hover { border-color: #17201b; } .ds-btn-outline:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Trial form field with label above.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your name</span><input class=\"ds-input\" type=\"text\" placeholder=\"Anna Novak\"></label>",
+      "css": ".ds-field { display: block; font-family: Manrope, system-ui, sans-serif; color: #17201b; } .ds-field-label { display: block; font-weight: 700; font-size: .9375rem; margin-bottom: 8px; } .ds-input { width: 100%; height: 52px; padding: 0 16px; border: 1.5px solid #e3e7e4; border-radius: 12px; background: #fff; font: inherit; color: #17201b; caret-color: #3fbf6b; transition: border-color .2s, box-shadow .2s; } .ds-input::placeholder { color: #67726b; } .ds-input:hover { border-color: #c5cdc8; } .ds-input:focus { outline: none; border-color: #3fbf6b; box-shadow: 0 0 0 4px rgba(63,191,107,.18); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Logo plus centered nav links; current item in green tint.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">lingva<span>excellence</span>.</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-link is-current\" href=\"#\">Methods</a><a class=\"ds-nav-link\" href=\"#\">Teachers</a><a class=\"ds-nav-link\" href=\"#\">Prices</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; font-family: Manrope, system-ui, sans-serif; color: #17201b; } .ds-logo { font-weight: 700; font-size: 1.375rem; letter-spacing: -0.03em; margin-right: 20px; color: #17201b; text-decoration: none; } .ds-logo span { color: #3fbf6b; } .ds-nav-link { display: block; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: .9375rem; color: inherit; text-decoration: none; transition: background-color .2s, color .2s; } .ds-nav-link:hover { background: #f4f6f4; } .ds-nav-link.is-current { color: #1f7a43; background: #e7f7ec; } .ds-nav-link:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Chip",
+      "kind": "chip",
+      "refersTo": "language-chip",
+      "description": "Pill with a two-letter code badge and language name.",
+      "html": "<a class=\"ds-lang-chip\" href=\"#\"><b>DE</b>German</a>",
+      "css": ".ds-lang-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; background: #fff; border: 1px solid #e3e7e4; border-radius: 999px; font-family: Manrope, system-ui, sans-serif; font-weight: 600; font-size: .9375rem; color: #17201b; text-decoration: none; transition: border-color .2s, transform .2s cubic-bezier(.16,1,.3,1); } .ds-lang-chip b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e7f7ec; color: #1f7a43; font-size: .6875rem; letter-spacing: .02em; } .ds-lang-chip:hover { border-color: #3fbf6b; transform: translateY(-2px); } .ds-lang-chip:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "custom",
+      "refersTo": "segmented-tab-selected",
+      "description": "Method tabs and price period switch; selected segment is ink-filled.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Listening</button><button role=\"tab\" aria-selected=\"false\">Reading</button><button role=\"tab\" aria-selected=\"false\">Grammar</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 6px; padding: 6px; background: #fff; border: 1px solid #e3e7e4; border-radius: 16px; font-family: Manrope, system-ui, sans-serif; } .ds-tabs button { border: 0; background: transparent; padding: 12px 22px; border-radius: 11px; font: inherit; font-weight: 700; color: #4a554f; cursor: pointer; transition: background-color .25s cubic-bezier(.16,1,.3,1), color .25s; } .ds-tabs button:hover { color: #17201b; } .ds-tabs button[aria-selected=\"true\"] { background: #17201b; color: #fff; } .ds-tabs button:focus-visible { outline: 3px solid #3fbf6b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Teacher Photo Card",
+      "kind": "card",
+      "refersTo": "photo-card",
+      "description": "28px-radius photo card with language tags; zooms gently on hover.",
+      "html": "<article class=\"ds-teacher\"><div class=\"ds-teacher-img\"></div><div class=\"ds-teacher-body\"><div class=\"ds-tags\"><span>English</span><span>German</span></div><h3>Anna Novak</h3><p>Conversation-first lessons for adults.</p></div></article>",
+      "css": ".ds-teacher { max-width: 320px; background: #f4f6f4; border-radius: 28px; overflow: hidden; font-family: Manrope, system-ui, sans-serif; color: #17201b; transition: box-shadow .3s cubic-bezier(.16,1,.3,1); } .ds-teacher:hover { box-shadow: 0 10px 30px -12px rgba(23, 32, 27, .18); } .ds-teacher-img { aspect-ratio: 4 / 3; background: linear-gradient(135deg, #b9ecc9, #e3e7e4); transition: transform .6s cubic-bezier(.16,1,.3,1); } .ds-teacher:hover .ds-teacher-img { transform: scale(1.03); } .ds-teacher-body { padding: 24px 26px 28px; } .ds-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; } .ds-tags span { font-size: .8125rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #e7f7ec; color: #1f7a43; } .ds-teacher h3 { margin: 0 0 10px; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; } .ds-teacher p { margin: 0; color: #4a554f; font-size: .9375rem; line-height: 1.6; }"
+    },
+    {
+      "name": "Tick List",
+      "kind": "custom",
+      "refersTo": "tick-list",
+      "description": "Feature list with green-tint check badges.",
+      "html": "<ul class=\"ds-ticks\"><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>50-minute lessons</li><li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Native-level teachers</li></ul>",
+      "css": ".ds-ticks { list-style: none; margin: 0; padding: 0; font-family: Manrope, system-ui, sans-serif; color: #17201b; } .ds-ticks li { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-weight: 500; } .ds-ticks svg { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #e7f7ec; color: #1f7a43; margin-top: 1px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Classroom",
+    "overview": "A bright, open, friendly school. The page is white and the palest green-grey, with dark green-black ink and one fresh green. Photographs of real people carry the warmth, always shown in big rounded cards. One geometric sans, Manrope, does everything. Headings are heavy (700 to 800) and tightly tracked; body text is relaxed and generous.\n\nDensity is moderate. Sections breathe on a fluid vertical rhythm, and white and soft-grey bands alternate so the page reads as a series of calm rooms. Depth is mostly tonal: pale grey fills on white, white fills on pale grey, with one soft ambient shadow for lifted surfaces. The world turns away from the cream-and-serif \"academy\" look and from generic icon-card grids. Advantages are set as ruled typographic lists, not boxed tiles.",
+    "keyCharacteristics": [
+      "White and soft-grey ground, ink #17201b, a single green family for action and success.",
+      "Manrope only, heavy display weights, negative tracking on headings.",
+      "Generous radii: 28px photo cards, 20px panels, 12px controls, full pills for chips and tags.",
+      "Mint highlight behind key words, on photos and in running text.",
+      "Hairline borders (#e3e7e4) instead of shadows on controls at rest."
+    ],
+    "rules": [
+      { "name": "The One Green Family Rule", "body": "Every chromatic accent comes from the green family plus mint. No second hue appears except Error Red, which is limited to validation.", "section": "colors" },
+      { "name": "The Two Greens Rule", "body": "Button Green fills, and Leaf Green accents. White text sits only on Button Green, never on Leaf Green.", "section": "colors" },
+      { "name": "The Weight-Not-Family Rule", "body": "Hierarchy comes from Manrope's weights (400 to 800) and negative tracking. Never introduce a serif or a second display face.", "section": "typography" },
+      { "name": "The Tonal-First Rule", "body": "Separate surfaces with a Paper/Paper Soft swap or a hairline before reaching for a shadow. Shadows mark things that float.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put white text on Button Green (#1c7f46) only, never on Leaf Green (#3fbf6b).",
+      "Do show people in 28px-radius photo cards. Photography is the warmth of the system.",
+      "Do alternate Paper and Paper Soft section bands to separate content.",
+      "Do use Mint as a highlighter behind or on key words, not as a fill for large areas.",
+      "Do use the shared ease cubic-bezier(.16, 1, .3, 1) at .2 to .6s, and collapse motion under reduced-motion.",
+      "Do set every price and time in tabular numerals."
+    ],
+    "donts": [
+      "Don't use the cream-and-serif \"academy\" look: no serifs, no cream grounds.",
+      "Don't lay out benefits as a grid of identical icon cards. Use ruled typographic lists.",
+      "Don't introduce a second accent hue. The green family plus mint is the whole palette.",
+      "Don't put shadows on controls at rest. Hairlines carry the edges.",
+      "Don't use uppercase-tracked labels or eyebrow text above headings."
+    ]
+  }
+}

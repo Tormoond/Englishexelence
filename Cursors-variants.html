@@ -1,0 +1,566 @@
+<!doctype html>
+<!--
+=====================================================================================
+  AI CONTEXT — READ THIS FIRST (custom mouse-cursor library, reusable across projects)
+=====================================================================================
+  WHAT THIS FILE IS
+  - A self-contained library + playground for custom mouse cursors, extracted from the
+    "Lingvaexcellence." language-school site. No external dependencies (Google Font is optional).
+  - Everything needed lives in three blocks below, each marked with "COPY:":
+      1) <style id="cursor-css">   -> the cursor CSS (copy into the project's stylesheet)
+      2) <script id="cursor-engine"> -> createCursor(options) engine (copy into project JS)
+      3) CURSOR_VARIANTS object    -> ready presets; pick one and call createCursor(preset)
+    Everything else (playground UI, docs) is demo only — do NOT copy it into a project.
+
+  HOW TO USE IN A NEW PROJECT (minimal)
+    1. Copy the CSS block. Adjust the 4 color variables in :root (--cv-*), nothing else required.
+    2. Copy the engine script. At the end of the project's JS (after DOMContentLoaded) call:
+         createCursor(CURSOR_VARIANTS.wrapHand);      // or any preset / custom options
+    3. Hoverable targets = links, buttons, [role=tab], [role=radio], [data-cursor].
+       Add data-cursor to any other element that should trigger the hover state.
+       Add data-cursor="none" to an element to opt it OUT of wrapping (it still shows hover).
+
+  RULES THAT MUST STAY TRUE (learned the hard way)
+  - Only enable on mouse devices: matchMedia('(hover: hover) and (pointer: fine)'). Touch = native.
+  - "cursor: none" must be applied to body AND all descendants (links/buttons set their own
+    cursor), but text inputs must keep the native text caret.
+  - NEVER scale the ring with the CSS `scale` property while positioning it with `transform:
+    translate(...)`: individual `scale` is applied on top of `transform`, so it ALSO multiplies
+    the translation and the ring flies off-screen. Grow it by changing width/height (as the
+    engine does) or put scale() INSIDE the same transform string, after translate().
+  - Position the ring from its CENTER (translate(cx - w/2, cy - h/2)). Lerping the top-left
+    corner makes the shape visibly slide to the element's top-left corner when it starts wrapping.
+  - Respect prefers-reduced-motion: lerp = 1 (no lag), no entrance animation.
+  - pointer-events: none on every cursor element, aria-hidden="true", z-index above everything.
+  - When editing project files on Windows PowerShell 5.1, never round-trip UTF-8 HTML through
+    Get-Content/Set-Content without explicit encodings — it double-encodes characters (· → Â·).
+
+  VARIANTS (keys of CURSOR_VARIANTS)
+    dotRing      : 8px dot + 32px ring, ring lags (lerp .12), ring grows ×2 on hover.
+    wrapHand     : dot + ring; on hover ring wraps the element, dot hides, pointing hand appears.
+                   (this is the version shipped on the Lingvaexcellence site)
+    squareWrap   : rounded-square cursor that snaps around the hovered element (no corner slide).
+    squareFade   : like squareWrap, but the outline fades to transparent while wrapping.
+    squareHand   : rounded-square wrap + pointing hand.
+=====================================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursor variants — custom mouse cursor library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =========================================================================
+       COPY: cursor CSS (everything prefixed .cv- / html.cv-*). Self-contained.
+       ========================================================================= -->
+  <style id="cursor-css">
+    :root {
+      --cv-accent: #3fbf6b;      /* ring / outline color (visible on light AND dark backgrounds) */
+      --cv-accent-strong: #1c7f46; /* dot color */
+      --cv-ink: #17201b;         /* hand outline */
+      --cv-ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .cv-dot, .cv-ring, .cv-hand {
+      position: fixed; top: 0; left: 0; z-index: 2147483000;
+      pointer-events: none; opacity: 0; will-change: transform;
+    }
+
+    /* dot: sits exactly on the pointer (engine translates it; margin centers it) */
+    .cv-dot {
+      width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+      background: var(--cv-accent-strong);
+      transition: opacity .2s ease;
+    }
+    html[data-cv-shape="square"] .cv-dot { border-radius: 2px; }
+
+    /* ring / outline: width, height, border-radius and position are written by the engine */
+    .cv-ring {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid var(--cv-accent); background: rgba(63, 191, 107, 0);
+      transition: opacity .25s ease, background-color .3s ease, border-width .2s ease, box-shadow .3s ease;
+    }
+    html[data-cv-shape="square"] .cv-ring { border-width: 2px; background: rgba(63, 191, 107, .06); }
+
+    /* visible once the mouse has moved inside the window */
+    html.cv-shown .cv-dot, html.cv-shown .cv-ring { opacity: 1; }
+
+    /* hover state (any target) */
+    html.cv-hover .cv-ring { background: rgba(63, 191, 107, .08); }
+    /* wrapping state (ring is drawn around the element) */
+    html.cv-wrap .cv-ring { border-width: 2px; background: rgba(63, 191, 107, .05); box-shadow: 0 6px 18px -8px rgba(28, 127, 70, .4); }
+    /* hide the dot while hovering, when the variant asks for it */
+    html.cv-shown.cv-hover[data-cv-hide-dot] .cv-dot { opacity: 0; transition: opacity .12s ease; }
+
+    /* fade variant: outline fades out while wrapping, fades back in over empty space */
+    html.cv-shown.cv-wrap[data-cv-fade] .cv-ring { opacity: 0; transition: opacity .55s cubic-bezier(.4, 0, .2, 1) .08s; }
+
+    /* snap-in: quick fade/settle when the outline appears around a new element */
+    .cv-ring.cv-enter { animation: cvRingIn .28s var(--cv-ease); }
+    @keyframes cvRingIn { from { opacity: 0; } }
+
+    /* press feedback */
+    html.cv-down .cv-ring { box-shadow: 0 0 0 4px rgba(63, 191, 107, .15); }
+
+    /* pointing hand (fingertip = hotspot at 9px,2px of the 28px icon) */
+    .cv-hand { width: 28px; height: 28px; transition: opacity .2s ease; }
+    .cv-hand svg {
+      display: block; width: 28px; height: 28px; overflow: visible;
+      fill: #fff; stroke: var(--cv-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 3px 4px rgba(23, 32, 27, .28));
+      transform-origin: 9px 2px; scale: .4; rotate: -12deg;   /* safe: svg is not translated */
+      transition: scale .35s cubic-bezier(.34, 1.56, .64, 1), rotate .35s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    html.cv-shown.cv-hover .cv-hand { opacity: 1; }
+    html.cv-hover .cv-hand svg { scale: 1; rotate: 0deg; }
+    html.cv-hover.cv-down .cv-hand svg { scale: .86; }
+
+    /* text fields: hide the custom cursor, show the native caret */
+    html.cv-text .cv-dot, html.cv-text .cv-ring, html.cv-text .cv-hand { opacity: 0 !important; }
+
+    /* hide the native cursor everywhere (children too — links/buttons set their own) */
+    html.cv-on body, html.cv-on body * { cursor: none !important; }
+    html.cv-on input:not([type="radio"]):not([type="checkbox"]),
+    html.cv-on textarea, html.cv-on [contenteditable="true"] { cursor: text !important; }
+
+    /* touch / no-hover devices: never show */
+    @media (hover: none), (pointer: coarse) { .cv-dot, .cv-ring, .cv-hand { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .cv-ring.cv-enter { animation: none; } }
+  </style>
+
+  <!-- Demo-page styles only (NOT needed in projects) -->
+  <style>
+    :root {
+      --ink: #17201b; --ink-2: #4a554f; --ink-3: #6b766f; --line: #e3e7e4;
+      --bg: #fff; --bg-soft: #f4f6f4; --green: #3fbf6b; --green-btn: #1c7f46; --green-deep: #1f7a43;
+      --green-tint: #e7f7ec; --mint: #b9ecc9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "Manrope", system-ui, sans-serif; color: var(--ink); background: var(--bg-soft); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .875rem; }
+    ::selection { background: var(--mint); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.top { padding: 48px 0 24px; }
+    header.top h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
+    header.top p { margin-top: 10px; color: var(--ink-2); max-width: 46em; }
+    .note-touch { display: none; margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: #fff4e0; color: #7a4b00; font-weight: 600; }
+    @media (hover: none), (pointer: coarse) { .note-touch { display: block; } }
+
+    .switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
+    .switch button {
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: .9375rem;
+      padding: 10px 18px; border-radius: 999px; transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .switch button[aria-checked="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .info { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; display: grid; gap: 10px; }
+    .info h2 { font-size: 1.375rem; font-weight: 800; }
+    .info p { color: var(--ink-2); }
+    .info pre { margin: 6px 0 0; background: var(--bg-soft); border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+
+    .play { margin: 22px 0 56px; background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 32px; display: grid; gap: 28px; }
+    .play h3 { font-size: .9375rem; font-weight: 800; margin-bottom: 12px; color: var(--ink-3); }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: inherit; font-weight: 700; border: 1.5px solid transparent; text-decoration: none; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-green { background: var(--green-btn); color: #fff; }
+    .btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+    .btn-square { border-radius: 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 600; text-decoration: none; color: var(--ink); }
+    .chip b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green-tint); color: var(--green-deep); font-size: .6875rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { text-align: left; font: inherit; color: inherit; background: var(--green-tint); border: 2px solid transparent; border-radius: 20px; padding: 22px; display: grid; gap: 6px; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+    .card:hover { transform: translateY(-4px); }
+    .card:nth-child(2) { background: var(--bg-soft); }
+    .card strong { font-size: 1.0625rem; }
+    .card span { color: var(--ink-2); font-size: .875rem; }
+    .dark { background: var(--ink); color: #fff; border-radius: 20px; padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .dark a { color: var(--mint); font-weight: 700; }
+    .field { display: grid; gap: 6px; max-width: 420px; }
+    .field label { font-weight: 700; font-size: .875rem; }
+    .field input { height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px; font: inherit; }
+    .text-link { color: var(--green-btn); font-weight: 700; }
+
+    .docs { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 32px; margin-bottom: 64px; display: grid; gap: 22px; }
+    .docs h2 { font-size: 1.625rem; font-weight: 800; }
+    .docs h3 { font-size: 1.0625rem; font-weight: 800; margin-bottom: 6px; }
+    .docs ul, .docs ol { margin: 0; padding-left: 20px; color: var(--ink-2); }
+    .docs li { margin: 4px 0; }
+    .docs table { width: 100%; border-collapse: collapse; font-size: .9063rem; }
+    .docs th, .docs td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .docs th { color: var(--ink-3); font-weight: 700; }
+    .docs td code { background: var(--bg-soft); padding: 1px 6px; border-radius: 6px; }
+    .docs pre { margin: 0; background: var(--bg-soft); border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+    @media (max-width: 760px) { .card-grid { grid-template-columns: 1fr; } .play, .docs { padding: 22px; } }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Cursor variants</h1>
+    <p>Custom mouse cursors from the Lingvaexcellence site, collected into one reusable engine. Pick a variant and hover the elements below. Everything a project needs is in the <code>#cursor-css</code> style block and the <code>#cursor-engine</code> script; the rest of this page is a demo.</p>
+    <p class="note-touch">You're on a touch device: custom cursors are intentionally disabled here. Open this file on a computer with a mouse.</p>
+  </header>
+
+  <div class="switch" role="radiogroup" aria-label="Cursor variant" id="switch"></div>
+
+  <section class="info" aria-live="polite">
+    <h2 id="v-title"></h2>
+    <p id="v-desc"></p>
+    <pre id="v-config"></pre>
+  </section>
+
+  <section class="play" aria-label="Playground">
+    <div>
+      <h3>Pill & rounded buttons</h3>
+      <div class="row">
+        <a class="btn btn-dark" href="#">Book a free trial →</a>
+        <a class="btn btn-ghost" href="#">Explore methods</a>
+        <button class="btn btn-green btn-square" type="button">Book 10 lessons</button>
+        <button class="btn btn-ghost btn-square" type="button" disabled>Disabled</button>
+      </div>
+    </div>
+    <div>
+      <h3>Chips & text link</h3>
+      <div class="row">
+        <a class="chip" href="#"><b>EN</b>English</a>
+        <a class="chip" href="#"><b>DE</b>German</a>
+        <a class="chip" href="#"><b>JA</b>Japanese</a>
+        <a class="text-link" href="#">A plain text link</a>
+      </div>
+    </div>
+    <div>
+      <h3>Cards (lift on hover — the outline follows them)</h3>
+      <div class="card-grid">
+        <button class="card" type="button"><strong>Listening</strong><span>Real speech at natural speed.</span></button>
+        <button class="card" type="button"><strong>Reading</strong><span>Stories matched to your level.</span></button>
+        <div class="card" data-cursor><strong>Any element</strong><span>Made hoverable with <code>data-cursor</code>.</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Dark background</h3>
+      <div class="dark">
+        <a class="btn btn-green" href="#">Book my free lesson</a>
+        <a href="#">Link on dark</a>
+        <a class="btn btn-ghost" href="#" data-cursor="none">Hover, but never wrapped (data-cursor="none")</a>
+      </div>
+    </div>
+    <div>
+      <h3>Text field (native caret, custom cursor hides)</h3>
+      <div class="field">
+        <label for="demo-input">Your name</label>
+        <input id="demo-input" type="text" placeholder="Type here…">
+      </div>
+    </div>
+  </section>
+
+  <section class="docs" aria-labelledby="docs-title">
+    <h2 id="docs-title">Notes for AI / developers</h2>
+
+    <div>
+      <h3>Drop-in steps</h3>
+      <ol>
+        <li>Copy the <code>&lt;style id="cursor-css"&gt;</code> block into the project CSS. Change only the <code>--cv-*</code> color variables.</li>
+        <li>Copy the <code>&lt;script id="cursor-engine"&gt;</code> block (it defines <code>createCursor</code> and <code>CURSOR_VARIANTS</code>).</li>
+        <li>Call once, after the DOM is ready: <code>const cursor = createCursor(CURSOR_VARIANTS.wrapHand);</code></li>
+        <li>To switch or remove at runtime: <code>cursor.destroy()</code>, then create another.</li>
+        <li>Mark extra hover targets with <code>data-cursor</code>; opt an element out of wrapping with <code>data-cursor="none"</code>.</li>
+      </ol>
+    </div>
+
+    <div>
+      <h3>Options for <code>createCursor(options)</code></h3>
+      <table>
+        <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>shape</code></td><td><code>"circle"</code></td><td><code>"circle"</code> = 32px ring + round dot; <code>"square"</code> = rounded-square outline (radius 10) + square dot.</td></tr>
+          <tr><td><code>size</code></td><td><code>32</code></td><td>Resting ring/outline size in px.</td></tr>
+          <tr><td><code>lerp</code></td><td><code>0.12</code></td><td>Position lag: <code>current += (target - current) * lerp</code> each frame. 1 = no lag.</td></tr>
+          <tr><td><code>sizeLerp</code></td><td><code>0.2</code></td><td>How fast width/height/radius morph.</td></tr>
+          <tr><td><code>hoverScale</code></td><td><code>2</code></td><td>Ring size multiplier on hover when NOT wrapping (and for elements too big to wrap).</td></tr>
+          <tr><td><code>wrap</code></td><td><code>false</code></td><td>On hover the outline wraps the element (its size + <code>pad</code>, copying its border-radius).</td></tr>
+          <tr><td><code>pad</code></td><td><code>6</code></td><td>Gap between element and outline when wrapping.</td></tr>
+          <tr><td><code>maxWrap</code></td><td><code>[720, 420]</code></td><td>Elements larger than this (w, h) are not wrapped — the ring just grows.</td></tr>
+          <tr><td><code>hand</code></td><td><code>false</code></td><td>Show a pointing-hand icon at the pointer while hovering (fingertip = hotspot).</td></tr>
+          <tr><td><code>hideDotOnHover</code></td><td><code>false</code></td><td>Dot vanishes while hovering a target.</td></tr>
+          <tr><td><code>snapOnEnter</code></td><td><code>false</code></td><td>When a new element is hovered, jump the outline straight to it (with a quick fade-in) instead of gliding from the pointer.</td></tr>
+          <tr><td><code>fadeOnWrap</code></td><td><code>false</code></td><td>Outline fades to transparent while wrapping; reappears over empty space.</td></tr>
+          <tr><td><code>targets</code></td><td>links, buttons, tabs, radios, <code>[data-cursor]</code></td><td>CSS selector for hover targets.</td></tr>
+          <tr><td><code>textTargets</code></td><td>text inputs, textarea, contenteditable</td><td>Where the custom cursor hides and the native caret shows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Pitfalls already solved (keep them solved)</h3>
+      <ul>
+        <li><strong>Ring flew off-screen on hover.</strong> Cause: CSS <code>scale: 2</code> + inline <code>transform: translate()</code>. The individual <code>scale</code> property multiplies the translation too. Fix: grow via width/height (engine) or <code>translate(...) scale(...)</code> in one transform string.</li>
+        <li><strong>Square slid to the element's top-left before wrapping.</strong> Cause: lerping the top-left corner. Fix: lerp the center and size, or snap on enter (<code>snapOnEnter</code>).</li>
+        <li><strong>Native hand still visible over buttons.</strong> Cause: <code>cursor: none</code> on body only. Fix: apply to <code>body *</code> with <code>!important</code>, re-enable <code>cursor: text</code> on inputs.</li>
+        <li><strong>Cursor on phones.</strong> Never: gate with <code>(hover: hover) and (pointer: fine)</code>; CSS also hides it on coarse pointers.</li>
+        <li><strong>Hand icon scaling from the wrong point.</strong> Scale the <code>svg</code> inside the positioned element with <code>transform-origin</code> at the fingertip (9px 2px), never the translated wrapper.</li>
+        <li><strong>Disabled buttons</strong> are ignored as targets.</li>
+        <li><strong>Encoding.</strong> When batch-editing HTML on Windows PowerShell 5.1, read/write with explicit UTF-8 — otherwise characters like · — é € get double-encoded.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Accessibility checklist</h3>
+      <ul>
+        <li>All cursor elements: <code>aria-hidden="true"</code>, <code>pointer-events: none</code>.</li>
+        <li><code>prefers-reduced-motion</code>: lerp forced to 1, entrance animation off.</li>
+        <li>Keyboard focus styles are untouched — the cursor is purely decorative.</li>
+        <li>Choose an outline color with enough contrast on both light and dark sections (green <code>#3fbf6b</code> works on white and on <code>#17201b</code>).</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Minimal usage example</h3>
+<pre>&lt;!-- after copying #cursor-css and #cursor-engine --&gt;
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+    // shipped Lingvaexcellence behaviour:
+    window.siteCursor = createCursor(CURSOR_VARIANTS.wrapHand);
+
+    // or a custom mix:
+    // createCursor({ shape: 'circle', wrap: true, pad: 8, hand: false, lerp: 0.15 });
+  });
+&lt;/script&gt;</pre>
+    </div>
+  </section>
+</div>
+
+<!-- =========================================================================
+     COPY: cursor engine. Defines createCursor(options) and CURSOR_VARIANTS.
+     ========================================================================= -->
+<script id="cursor-engine">
+/**
+ * createCursor(options) -> { destroy() }
+ * Custom mouse cursor: dot on the pointer + lagging ring/outline that can grow,
+ * wrap hovered elements, fade, and show a pointing hand. Mouse devices only.
+ * Requires the CSS from <style id="cursor-css">.
+ */
+function createCursor(options) {
+  const o = Object.assign({
+    variant: 'custom',
+    shape: 'circle',          // 'circle' | 'square'
+    size: 32,
+    lerp: 0.12,
+    sizeLerp: 0.2,
+    hoverScale: 2,
+    wrap: false,
+    pad: 6,
+    maxWrap: [720, 420],
+    hand: false,
+    hideDotOnHover: false,
+    snapOnEnter: false,
+    fadeOnWrap: false,
+    targets: 'a[href], button, [role="tab"], [role="radio"], [role="button"], summary, [data-cursor]',
+    textTargets: 'input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), textarea, [contenteditable="true"]'
+  }, options || {});
+
+  const noop = { destroy() {} };
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return noop;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LERP = reduce ? 1 : o.lerp;
+  const SIZE_LERP = reduce ? 1 : o.sizeLerp;
+  const root = document.documentElement;
+  const restRadius = o.shape === 'square' ? 10 : o.size / 2;
+
+  const make = (cls) => {
+    const el = document.createElement('div');
+    el.className = cls;
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+    return el;
+  };
+  const ring = make('cv-ring');
+  const dot = make('cv-dot');
+  let hand = null;
+  if (o.hand) {
+    hand = make('cv-hand');
+    hand.innerHTML = '<svg viewBox="0 0 24 24"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.82l3.6 3.6C6.66 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0v-.5a2 2 0 0 0-4 0z"/><path d="M10 9.5V12M14 10v2M18 11v1.5"/></svg>';
+  }
+
+  root.classList.add('cv-on');
+  root.dataset.cvVariant = o.variant;
+  root.dataset.cvShape = o.shape;
+  if (o.hideDotOnHover) root.setAttribute('data-cv-hide-dot', '');
+  if (o.fadeOnWrap) root.setAttribute('data-cv-fade', '');
+
+  let mx = -100, my = -100;                 // pointer (target)
+  let cx = -100, cy = -100;                 // ring center (current)
+  let w = o.size, h = o.size, r = restRadius;
+  let link = null, lastLink = null, snap = false, shown = false, raf = 0;
+
+  const radiusOf = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+
+  const onMove = (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (!shown) {
+      shown = true;
+      cx = mx; cy = my;
+      root.classList.add('cv-shown');
+    }
+    const t = e.target;
+    const overText = !!(t.closest && t.closest(o.textTargets));
+    link = overText ? null : ((t.closest && t.closest(o.targets)) || null);
+    if (link && (link.disabled || link.getAttribute('aria-disabled') === 'true')) link = null;
+    if (link && o.snapOnEnter && link !== lastLink) {
+      snap = true;
+      ring.classList.remove('cv-enter');
+      void ring.offsetWidth;            // restart the entrance animation
+      ring.classList.add('cv-enter');
+    }
+    lastLink = link;
+    root.classList.toggle('cv-hover', !!link);
+    root.classList.toggle('cv-text', overText);
+  };
+  const onLeave = () => { shown = false; root.classList.remove('cv-shown'); };
+  const onDown = () => root.classList.add('cv-down');
+  const onUp = () => root.classList.remove('cv-down');
+
+  document.addEventListener('mousemove', onMove, { passive: true });
+  document.addEventListener('mouseleave', onLeave);
+  document.addEventListener('mousedown', onDown);
+  document.addEventListener('mouseup', onUp);
+
+  const loop = () => {
+    // target geometry: center (tx, ty), size (tw, th), radius (tr)
+    let tx = mx, ty = my, tw = o.size, th = o.size, tr = restRadius;
+    let wrapping = false;
+    if (link && link.isConnected) {
+      const b = link.getBoundingClientRect();
+      const canWrap = o.wrap && link.getAttribute('data-cursor') !== 'none' &&
+                      b.width <= o.maxWrap[0] && b.height <= o.maxWrap[1];
+      if (canWrap) {
+        wrapping = true;
+        tx = b.left + b.width / 2;
+        ty = b.top + b.height / 2;
+        tw = b.width + o.pad * 2;
+        th = b.height + o.pad * 2;
+        tr = Math.min(radiusOf(link) + o.pad, th / 2);
+      } else {
+        tw = th = o.size * o.hoverScale;
+        tr = o.shape === 'square' ? restRadius * o.hoverScale : tw / 2;
+      }
+    }
+    root.classList.toggle('cv-wrap', wrapping);
+
+    if (snap) { cx = tx; cy = ty; w = tw; h = th; r = tr; snap = false; }
+    cx += (tx - cx) * LERP;
+    cy += (ty - cy) * LERP;
+    w += (tw - w) * SIZE_LERP;
+    h += (th - h) * SIZE_LERP;
+    r += (tr - r) * SIZE_LERP;
+
+    // position from the CENTER — avoids the "slides to top-left" artefact
+    ring.style.width = w.toFixed(2) + 'px';
+    ring.style.height = h.toFixed(2) + 'px';
+    ring.style.borderRadius = r.toFixed(2) + 'px';
+    ring.style.transform = 'translate3d(' + (cx - w / 2).toFixed(2) + 'px,' + (cy - h / 2).toFixed(2) + 'px,0)';
+    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    if (hand) hand.style.transform = 'translate3d(' + (mx - 9) + 'px,' + (my - 2) + 'px,0)';
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+
+  return {
+    destroy() {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('mouseup', onUp);
+      [ring, dot, hand].forEach((el) => el && el.remove());
+      root.classList.remove('cv-on', 'cv-shown', 'cv-hover', 'cv-text', 'cv-wrap', 'cv-down');
+      root.removeAttribute('data-cv-variant');
+      root.removeAttribute('data-cv-shape');
+      root.removeAttribute('data-cv-hide-dot');
+      root.removeAttribute('data-cv-fade');
+    }
+  };
+}
+
+/** Ready-made presets — every cursor version built for the Lingvaexcellence site. */
+const CURSOR_VARIANTS = {
+  dotRing: {
+    variant: 'dotRing',
+    label: 'Dot + ring',
+    description: '8px dot on the pointer, 32px ring that follows with a lag (current += (target − current) × 0.12). On links and buttons the ring grows to ×2. cursor: none on body.',
+    shape: 'circle', lerp: 0.12, hoverScale: 2, wrap: false, hand: false
+  },
+  wrapHand: {
+    variant: 'wrapHand',
+    label: 'Ring wraps + hand',
+    description: 'Shipped on the site. Dot + lagging ring; on hover the ring expands from its center and wraps the element (copying its corner radius), the dot disappears and a pointing hand pops in at the pointer.',
+    shape: 'circle', lerp: 0.12, wrap: true, pad: 6, hand: true, hideDotOnHover: true
+  },
+  squareWrap: {
+    variant: 'squareWrap',
+    label: 'Square snaps around',
+    description: 'Rounded-square outline with a square dot. On hover the outline appears directly around the element with a quick fade (no sliding from the pointer), then follows it smoothly.',
+    shape: 'square', size: 34, lerp: 0.2, wrap: true, pad: 7, snapOnEnter: true, hideDotOnHover: true
+  },
+  squareFade: {
+    variant: 'squareFade',
+    label: 'Square wraps + fades',
+    description: 'Like "Square snaps around", but the outline fades to transparent while it wraps the element, and fades back in over empty space.',
+    shape: 'square', size: 34, lerp: 0.2, wrap: true, pad: 7, hideDotOnHover: true, fadeOnWrap: true
+  },
+  squareHand: {
+    variant: 'squareHand',
+    label: 'Square wraps + hand',
+    description: 'Rounded-square outline snaps around the hovered element, the dot turns into a pointing hand. Press makes the hand squeeze.',
+    shape: 'square', size: 34, lerp: 0.2, wrap: true, pad: 7, snapOnEnter: true, hand: true, hideDotOnHover: true
+  }
+};
+</script>
+
+<!-- Demo-page controller only (NOT needed in projects) -->
+<script>
+(function () {
+  const sw = document.getElementById('switch');
+  const title = document.getElementById('v-title');
+  const desc = document.getElementById('v-desc');
+  const cfg = document.getElementById('v-config');
+  let current = null;
+
+  const select = (key) => {
+    if (current) current.destroy();
+    const v = CURSOR_VARIANTS[key];
+    current = createCursor(v);
+    sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.key === key)));
+    title.textContent = v.label;
+    desc.textContent = v.description;
+    const { label, description, ...opts } = v;
+    cfg.textContent = 'createCursor(' + JSON.stringify(opts, null, 2) + ');';
+    try { localStorage.setItem('cv-variant', key); } catch (e) { /* storage unavailable */ }
+  };
+
+  Object.keys(CURSOR_VARIANTS).forEach((key) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.dataset.key = key;
+    b.textContent = CURSOR_VARIANTS[key].label;
+    b.addEventListener('click', () => select(key));
+    sw.appendChild(b);
+  });
+
+  document.querySelectorAll('.play a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+  let start = 'wrapHand';
+  try { const saved = localStorage.getItem('cv-variant'); if (saved && CURSOR_VARIANTS[saved]) start = saved; } catch (e) { /* ignore */ }
+  select(start);
+})();
+</script>
+</body>
+</html>
