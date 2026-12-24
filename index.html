@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/Englishexelence/assets/favicon-c380268e.png" />
+    <title>Lingvaexcellence. — Online language school</title>
+    <meta
+      name="description"
+      content="Online lessons in English, German, Czech, Spanish, French, Italian, Chinese and Japanese. Listening, reading, grammar and conversation clubs with experienced teachers. Book a free trial lesson."
+    />
+    <link
+      rel="preload"
+      href="/Englishexelence/assets/manrope-latin-8bd97e6b.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      /* hero intro (js/hero-intro-animation.js): hide the hero visual before first paint, only when motion is allowed.
+         Safety net: if the WebGL intro has not started within 4s, show the static hero. */
+      (function () {
+        if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          return;
+        /* skip the WebGL intro where it costs more than it gives: Save-Data, slow networks, low memory */
+        var c = navigator.connection || {};
+        if (
+          c.saveData ||
+          /(^|-)2g|3g/.test(c.effectiveType || '') ||
+          (navigator.deviceMemory && navigator.deviceMemory < 4)
+        )
+          return;
+        var r = document.documentElement;
+        r.classList.add('hero-anim-pending');
+        setTimeout(function () {
+          if (!window.__heroAnimStarted)
+            r.classList.remove('hero-anim-pending');
+        }, 4000);
+      })();
+    </script>
+    
+    <script type="module" crossorigin src="/Englishexelence/commonHelpers.js"></script>
+    <link rel="stylesheet" href="/Englishexelence/assets/index-33b05b77.css">
+  </head>
+  <body>
+    <header class="site-header js-header" id="top">
+  <div class="container header-row">
+    <a class="logo js-logo" href="#top" aria-label="Lingvaexcellence home">
+      <span class="logo-mark"
+        ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-book"></use></svg
+      ></span>
+      <span class="logo-text">
+        <span class="logo-name">lingva<b>excellence</b>.</span>
+        <span class="logo-sub">Online language school</span>
+      </span>
+    </a>
+
+    <nav class="main-nav js-mobile-menu" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#methods" data-method="listening">Listening</a></li>
+        <li><a href="#methods" data-method="reading">Reading</a></li>
+        <li><a href="#methods" data-method="grammar">Grammar</a></li>
+        <li><a href="#methods" data-method="clubs">Conversation clubs</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta-mobile">
+          <a class="btn btn-green btn-pill" href="#trial">Book a free trial</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-dark btn-pill btn-sm header-cta" href="#trial"
+      >Book a trial <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+    ></a>
+
+    <button
+      class="menu-toggle js-menu-toggle"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label="Open menu"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+    <main>
+      <section class="section hero-section js-hero js-offscreen-pause" id="hero">
+  <span class="blob blob-a" aria-hidden="true"></span>
+  <span class="blob blob-b" aria-hidden="true"></span>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>
+        Discover the joy of learning
+        <span class="lang-rotator js-lang-rotator"
+          ><span class="script-word js-lang-word">English</span></span
+        >
+      </h1>
+      <p class="hero-sub">
+        Live online lessons in eight languages. Personal plans, friendly
+        teachers and 50 minutes that really count.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-dark btn-pill" href="#trial"
+          >Book a free trial
+          <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+        ></a>
+        <a class="btn btn-ghost btn-pill" href="#methods"
+          ><span class="play-dot"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-play"></use></svg></span
+          >Explore methods</a
+        >
+      </div>
+      <div class="hero-proof">
+        <div class="avatars">
+          <img
+            src="/Englishexelence/assets/hero-avatar-emma-collins@2x-d7c06d41.webp"
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+          <img
+            src="/Englishexelence/assets/hero-avatar-lukas-becker@2x-dfa09b51.webp"
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+          <img
+            src="/Englishexelence/assets/hero-avatar-sofia-martinez@2x-467ac3eb.webp"
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+          <img
+            src="/Englishexelence/assets/hero-avatar-julien-moreau@2x-46898793.webp"
+            alt=""
+            width="42"
+            height="42"
+            decoding="async"
+          />
+        </div>
+        <p>
+          <strong>6 teachers, 8 languages</strong
+          ><span>English · German · Czech · and more</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <span class="hero-shape" aria-hidden="true"></span>
+      <p class="hand-note" aria-hidden="true">Speak<br />fluently!</p>
+      <svg class="hand-arrow" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-hand-arrow"></use>
+      </svg>
+      <svg class="spark spark-hero" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <div class="hero-photo">
+        <img
+          src="/Englishexelence/assets/hero-student@2x-cb9a6fc3.webp"
+          srcset="/Englishexelence/assets/hero-student@1x-8cf2b4d0.webp 520w, /Englishexelence/assets/hero-student@2x-cb9a6fc3.webp 900w"
+          sizes="(max-width: 760px) 90vw, 520px"
+          alt="Smiling student holding a notebook"
+          width="900"
+          height="936"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="hero-badge">
+        <b>50</b>
+        <span>minutes<br />per lesson</span>
+      </div>
+      <p
+        class="bubble bubble-a js-bubble"
+        data-tail="calc(100% - 26px) 100%"
+        aria-hidden="true"
+      >
+        ¡Hola!
+      </p>
+      <p
+        class="bubble bubble-b js-bubble"
+        data-tail="26px 100%"
+        aria-hidden="true"
+      >
+        Bonjour!
+      </p>
+    </div>
+  </div>
+</section>
+
+      <section
+  class="section greetings-section js-greetings js-offscreen-pause"
+  id="greetings"
+  aria-labelledby="lang-title"
+>
+  <h2 id="lang-title" class="visually-hidden">Languages we teach</h2>
+  <div class="greet-track js-greetings-track">
+    <ul class="greet-list">
+      <li>
+        <a href="#trial" data-lang="English"
+          ><span class="g-word">Hello</span
+          ><span class="g-lang">English</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="German"
+          ><span class="g-word">Hallo</span
+          ><span class="g-lang">German</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Czech"
+          ><span class="g-word">Ahoj</span><span class="g-lang">Czech</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Spanish"
+          ><span class="g-word">Hola</span
+          ><span class="g-lang">Spanish</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="French"
+          ><span class="g-word">Bonjour</span
+          ><span class="g-lang">French</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Italian"
+          ><span class="g-word">Ciao</span
+          ><span class="g-lang">Italian</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Chinese"
+          ><span class="g-word" lang="zh">你好</span
+          ><span class="g-lang">Chinese</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Japanese"
+          ><span class="g-word" lang="ja">こんにちは</span
+          ><span class="g-lang">Japanese</span></a
+        >
+      </li>
+    </ul>
+    <ul class="greet-list" aria-hidden="true">
+      <li>
+        <a href="#trial" data-lang="English" tabindex="-1"
+          ><span class="g-word">Hello</span
+          ><span class="g-lang">English</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="German" tabindex="-1"
+          ><span class="g-word">Hallo</span
+          ><span class="g-lang">German</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Czech" tabindex="-1"
+          ><span class="g-word">Ahoj</span><span class="g-lang">Czech</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Spanish" tabindex="-1"
+          ><span class="g-word">Hola</span
+          ><span class="g-lang">Spanish</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="French" tabindex="-1"
+          ><span class="g-word">Bonjour</span
+          ><span class="g-lang">French</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Italian" tabindex="-1"
+          ><span class="g-word">Ciao</span
+          ><span class="g-lang">Italian</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Chinese" tabindex="-1"
+          ><span class="g-word" lang="zh">你好</span
+          ><span class="g-lang">Chinese</span></a
+        >
+      </li>
+      <li>
+        <a href="#trial" data-lang="Japanese" tabindex="-1"
+          ><span class="g-word" lang="ja">こんにちは</span
+          ><span class="g-lang">Japanese</span></a
+        >
+      </li>
+    </ul>
+  </div>
+</section>
+
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <figure class="about-photo js-reveal" data-reveal-at="0.35">
+      <img
+        src="/Englishexelence/assets/about-desk@2x-61187807.webp"
+        srcset="/Englishexelence/assets/about-desk@1x-f5f5cef0.webp 480w, /Englishexelence/assets/about-desk@2x-61187807.webp 720w"
+        sizes="(max-width: 640px) 92vw, 420px"
+        alt="Books, an apple and alphabet blocks on a desk"
+        width="720"
+        height="540"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div class="about-copy">
+      <h2 id="about-title">Hi, we are <span>Lingvaexcellence.</span></h2>
+      <p class="js-read-along">
+        An online school where friendly, experienced teachers help children and
+        adults reach their language goals. We keep lessons personal, practical
+        and full of real conversation.
+      </p>
+      <a class="btn btn-dark btn-pill btn-sm" href="#why"
+        >Why choose us <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+      ></a>
+    </div>
+    <ul class="about-facts">
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-graduate"></use></svg
+        ></span>
+        <p>
+          <strong>Qualified teachers</strong
+          ><span>Certified and experienced</span>
+        </p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-globe"></use></svg
+        ></span>
+        <p><strong>8 languages</strong><span>From English to Japanese</span></p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-clock"></use></svg
+        ></span>
+        <p>
+          <strong>50-minute lessons</strong><span>Online, 7 days a week</span>
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+      <section class="section why-section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="center-head js-reveal" data-reveal-at="0">
+      <svg class="spark spark-l" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <h2 id="why-title">Why choose us?</h2>
+      <p>Eight reasons our students stay with us and keep making progress.</p>
+      <svg class="spark spark-r" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+    </div>
+    <ul class="why-grid">
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star-line"></use></svg
+        ></span>
+        <h3>High-quality teaching</h3>
+        <p data-placeholder>
+          Certified teachers with at least 3 years of experience and regular
+          training.
+        </p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-calendar"></use></svg
+        ></span>
+        <h3>Flexible schedule</h3>
+        <p data-placeholder>
+          Lessons from 7:00 to 22:00, seven days a week. Reschedule up to 6
+          hours before.
+        </p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-person"></use></svg
+        ></span>
+        <h3>Personal approach</h3>
+        <p>A learning plan built around your goals, level and interests.</p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-globe"></use></svg
+        ></span>
+        <h3>Eight languages</h3>
+        <p>
+          From English and German to Chinese and Japanese, all in one place.
+        </p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-progress"></use></svg
+        ></span>
+        <h3>Visible progress</h3>
+        <p>
+          A level check every month and a clear report on what you have learned.
+        </p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-open-book"></use></svg
+        ></span>
+        <h3>Materials included</h3>
+        <p>Books, audio, worksheets and an online platform at no extra cost.</p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-conversation"></use></svg
+        ></span>
+        <h3>Real conversation</h3>
+        <p>You speak for at least half of every lesson, not just listen.</p>
+      </li>
+      <li>
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-shield"></use></svg
+        ></span>
+        <h3>Fair prices</h3>
+        <p data-placeholder>
+          No contracts or hidden fees. Unused lessons can be refunded.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+      <section
+  class="section methods-section"
+  id="methods"
+  aria-labelledby="methods-title"
+>
+  <div class="container">
+    <div class="center-head js-reveal" data-reveal-at="0">
+      <svg class="spark spark-l" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <h2 id="methods-title">What we teach</h2>
+      <p>
+        Four ways to learn. Pick one or mix them all — your teacher builds every
+        lesson around you.
+      </p>
+      <svg class="spark spark-r" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+    </div>
+
+    <div
+      class="method-cards js-method-list"
+      role="tablist"
+      aria-label="Learning methods"
+    >
+      <button
+        class="method-card tint-a"
+        role="tab"
+        id="tab-listening"
+        aria-controls="panel-listening"
+        aria-selected="true"
+      >
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-headphones"></use></svg
+        ></span>
+        <strong>Listening</strong>
+        <span class="mc-text"
+          >Real speech, podcasts and dialogues at natural speed.</span
+        >
+        <span class="mc-link"
+          >Explore <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+        ></span>
+      </button>
+      <button
+        class="method-card tint-b"
+        role="tab"
+        id="tab-reading"
+        aria-controls="panel-reading"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-open-book"></use></svg
+        ></span>
+        <strong>Reading</strong>
+        <span class="mc-text"
+          >Stories, news and articles matched to your level.</span
+        >
+        <span class="mc-link"
+          >Explore <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+        ></span>
+      </button>
+      <button
+        class="method-card tint-a"
+        role="tab"
+        id="tab-grammar"
+        aria-controls="panel-grammar"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-rules"></use></svg
+        ></span>
+        <strong>Grammar</strong>
+        <span class="mc-text"
+          >Clear rules, short drills and examples from real life.</span
+        >
+        <span class="mc-link"
+          >Explore <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+        ></span>
+      </button>
+      <button
+        class="method-card tint-b"
+        role="tab"
+        id="tab-clubs"
+        aria-controls="panel-clubs"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="ic js-draw-icon"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-conversation"></use></svg
+        ></span>
+        <strong>Conversation clubs</strong>
+        <span class="mc-text"
+          >Small groups or individual sessions — just speak.</span
+        >
+        <span class="mc-link"
+          >Explore <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg
+        ></span>
+      </button>
+    </div>
+
+    <!-- Listening -->
+    <div
+      class="panel"
+      role="tabpanel"
+      id="panel-listening"
+      aria-labelledby="tab-listening"
+    >
+      <div class="panel-text">
+        <h3>Train your ear on real speech</h3>
+        <p>
+          Podcasts, film scenes and everyday dialogues at natural speed. You
+          listen, answer, and replay the tricky parts with your teacher until
+          every word lands.
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg
+            >Native-speaker audio from A1 to C1
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Accents from
+            different regions
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Transcripts
+            and vocabulary after each lesson
+          </li>
+        </ul>
+      </div>
+      <div class="panel-demo demo-listen js-method-demo" aria-hidden="true">
+        <div class="player">
+          <span class="play"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-play"></use></svg
+          ></span>
+          <div class="player-meta">
+            <strong>At the café · German B1</strong>
+            <div class="wave js-demo-wave">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i>
+            </div>
+          </div>
+          <span class="time js-demo-time">0:42 / 2:15</span>
+        </div>
+        <p class="quiz-q">What does the guest order?</p>
+        <div class="quiz">
+          <span>Ein Wasser</span>
+          <span class="is-right">Einen Kaffee mit Milch</span>
+          <span>Ein Stück Kuchen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading -->
+    <div
+      class="panel"
+      role="tabpanel"
+      id="panel-reading"
+      aria-labelledby="tab-reading"
+      hidden
+    >
+      <div class="panel-text">
+        <h3>Read texts you actually want to read</h3>
+        <p>
+          News, short stories and articles matched to your level. We stop at new
+          words, unpack them together and build a vocabulary list that grows
+          with you.
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Graded texts
+            for every level
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Personal
+            word lists with examples
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg
+            >Reading-for-exams practice (IELTS, Goethe, DELE)
+          </li>
+        </ul>
+      </div>
+      <div class="panel-demo demo-read js-method-demo" aria-hidden="true">
+        <p class="read-src">Short story · Czech A2</p>
+        <p class="read-text">
+          Každé ráno chodí Petr do <mark>pekárny</mark> na rohu. Kupuje si dva
+          <mark>rohlíky</mark> a čte noviny na lavičce v parku.
+        </p>
+        <div class="gloss">
+          <div><b>pekárna</b><span>bakery</span></div>
+          <div><b>rohlík</b><span>bread roll</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grammar -->
+    <div
+      class="panel"
+      role="tabpanel"
+      id="panel-grammar"
+      aria-labelledby="tab-grammar"
+      hidden
+    >
+      <div class="panel-text">
+        <h3>Grammar that finally makes sense</h3>
+        <p>
+          Clear explanations, short drills and plenty of examples from real
+          life. You learn a rule, use it in conversation the same day, and keep
+          it.
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Step-by-step
+            topics from basics to advanced
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Interactive
+            exercises between lessons
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Your typical
+            mistakes tracked and fixed
+          </li>
+        </ul>
+      </div>
+      <div class="panel-demo demo-grammar js-method-demo" aria-hidden="true">
+        <p class="read-src">Spanish · present tense · <em>hablar</em></p>
+        <table class="js-demo-verbs">
+          <tr>
+            <td>yo</td>
+            <td>habl<b>o</b></td>
+            <td>nosotros</td>
+            <td>habl<b>amos</b></td>
+          </tr>
+          <tr>
+            <td>tú</td>
+            <td>habl<b>as</b></td>
+            <td>vosotros</td>
+            <td>habl<b>áis</b></td>
+          </tr>
+          <tr>
+            <td>él / ella</td>
+            <td>habl<b>a</b></td>
+            <td>ellos</td>
+            <td>habl<b>an</b></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Clubs -->
+    <div
+      class="panel"
+      role="tabpanel"
+      id="panel-clubs"
+      aria-labelledby="tab-clubs"
+      hidden
+    >
+      <div class="panel-text">
+        <h3>Speak from the very first week</h3>
+        <p>
+          Join a small conversation club of 4–6 learners at your level, or book
+          individual speaking sessions where the whole hour is about you and
+          your topics.
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Group clubs:
+            weekly themes, friendly pace
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Individual
+            sessions: job interviews, travel, exams
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Gentle
+            corrections without breaking the flow
+          </li>
+        </ul>
+      </div>
+      <div class="panel-demo demo-clubs js-method-demo" aria-hidden="true">
+        <div class="club">
+          <div class="avatars">
+            <img
+              src="/Englishexelence/assets/methods-avatar1@2x-376798b9.webp"
+              alt=""
+              width="42"
+              height="42"
+              decoding="async"
+              loading="lazy"
+            />
+            <img
+              src="/Englishexelence/assets/methods-avatar2@2x-1d3d11fa.webp"
+              alt=""
+              width="42"
+              height="42"
+              decoding="async"
+              loading="lazy"
+            />
+            <img
+              src="/Englishexelence/assets/methods-avatar3@2x-2abee6e9.webp"
+              alt=""
+              width="42"
+              height="42"
+              decoding="async"
+              loading="lazy"
+            />
+            <img
+              src="/Englishexelence/assets/methods-avatar4@2x-f6e82fda.webp"
+              alt=""
+              width="42"
+              height="42"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <strong>Group club · French B1</strong
+            ><span>Thursdays 19:00 · topic: travel stories</span>
+          </div>
+        </div>
+        <div class="club club-solo">
+          <div class="avatars">
+            <img
+              src="/Englishexelence/assets/methods-avatar5@2x-fdaa5ea2.webp"
+              alt=""
+              width="42"
+              height="42"
+              decoding="async"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <strong>Individual · English C1</strong
+            ><span>Any time you choose · job interview practice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section
+  class="section teachers-section"
+  id="teachers"
+  aria-labelledby="teachers-title"
+>
+  <div class="container">
+    <div class="center-head js-reveal" data-reveal-at="0">
+      <svg class="spark spark-l" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <h2 id="teachers-title">Meet your teachers</h2>
+      <p>
+        Friendly, patient and experienced. Every teacher has taught online for
+        years.
+      </p>
+      <svg class="spark spark-r" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+    </div>
+    <div
+      class="teacher-grid js-teachers-deck js-reveal"
+      data-reveal-at="0.18"
+      data-placeholder="sample teacher profiles, replace with real staff before launch"
+    >
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-emma-collins@2x-8ba41a3d.webp"
+          srcset="/Englishexelence/assets/teachers-emma-collins@1x-d6e388ad.webp 400w, /Englishexelence/assets/teachers-emma-collins@2x-8ba41a3d.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Emma Collins"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs"><span>English</span></div>
+          <h3>Emma Collins</h3>
+          <p>
+            Emma has taught English for 8 years in London and online. She
+            prepares students for IELTS and Cambridge exams and loves turning
+            shy beginners into confident speakers.
+          </p>
+        </div>
+      </article>
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-lukas-becker@2x-14145bbf.webp"
+          srcset="/Englishexelence/assets/teachers-lukas-becker@1x-5a166edd.webp 400w, /Englishexelence/assets/teachers-lukas-becker@2x-14145bbf.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Lukas Becker"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs">
+            <span>German</span><span>English</span>
+          </div>
+          <h3>Lukas Becker</h3>
+          <p>
+            Lukas grew up in Munich and has taught German for ten years. He
+            makes German grammar feel logical. His specialty is business German
+            and relocation courses.
+          </p>
+        </div>
+      </article>
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-sofia-martinez@2x-f451d9c0.webp"
+          srcset="/Englishexelence/assets/teachers-sofia-martinez@1x-4c570b35.webp 400w, /Englishexelence/assets/teachers-sofia-martinez@2x-f451d9c0.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Sofía Martínez"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs">
+            <span>Spanish</span><span>Italian</span>
+          </div>
+          <h3>Sofía Martínez</h3>
+          <p>
+            Sofía grew up in Valencia and studied in Bologna. Her lessons are
+            full of music, film clips and travel stories, and she runs our
+            Spanish conversation clubs.
+          </p>
+        </div>
+      </article>
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-julien-moreau@2x-4fe7c762.webp"
+          srcset="/Englishexelence/assets/teachers-julien-moreau@1x-a2efd7cc.webp 400w, /Englishexelence/assets/teachers-julien-moreau@2x-4fe7c762.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Julien Moreau"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs"><span>French</span></div>
+          <h3>Julien Moreau</h3>
+          <p>
+            Julien is a linguist from Lyon with a passion for pronunciation. He
+            teaches teenagers and adults and helps students prepare for DELF and
+            DALF.
+          </p>
+        </div>
+      </article>
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-tereza-novakova@2x-5bae5dc4.webp"
+          srcset="/Englishexelence/assets/teachers-tereza-novakova@1x-fadd8631.webp 400w, /Englishexelence/assets/teachers-tereza-novakova@2x-5bae5dc4.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Tereza Nováková"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs"><span>Czech</span><span>German</span></div>
+          <h3>Tereza Nováková</h3>
+          <p>
+            Tereza teaches Czech to newcomers in Prague and online. She explains
+            cases with humour and everyday examples, so even beginners order
+            lunch in Czech after a month.
+          </p>
+        </div>
+      </article>
+      <article class="teacher js-teacher">
+        <img
+          src="/Englishexelence/assets/teachers-daniel-weber@2x-dfeecc38.webp"
+          srcset="/Englishexelence/assets/teachers-daniel-weber@1x-718c02a8.webp 400w, /Englishexelence/assets/teachers-daniel-weber@2x-dfeecc38.webp 640w"
+          sizes="(max-width: 640px) 330px, (max-width: 960px) 45vw, 380px"
+          alt="Portrait of Daniel Weber"
+          width="640"
+          height="600"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="teacher-body">
+          <div class="teacher-langs">
+            <span>Chinese</span><span>Japanese</span>
+          </div>
+          <h3>Daniel Weber</h3>
+          <p>
+            Daniel spent six years in Shanghai and Osaka. He teaches Chinese and
+            Japanese from zero, with a clear system for characters and lots of
+            speaking from day one.
+          </p>
+        </div>
+      </article>
+    </div>
+    <div class="deck-nav" aria-label="Browse teachers">
+      <button
+        class="car-btn car-btn-prev js-deck-prev"
+        aria-label="Previous teacher"
+      >
+        <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg>
+      </button>
+      <p class="deck-count" aria-live="polite">
+        <b class="js-deck-current">1</b> / 6
+      </p>
+      <button class="car-btn js-deck-next" aria-label="Next teacher">
+        <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+      <section
+  class="section prices-section"
+  id="prices"
+  aria-labelledby="prices-title"
+>
+  <div class="container">
+    <div class="center-head js-reveal" data-reveal-at="0">
+      <svg class="spark spark-l" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <h2 id="prices-title">
+        Prices for <span class="nowrap">50-minute</span> lessons
+      </h2>
+      <p>
+        One lesson always lasts 50 minutes. The more you book, the less each
+        lesson costs.
+      </p>
+      <svg class="spark spark-r" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+    </div>
+
+    <div class="price-switch-row">
+      <div
+        class="price-switch js-price-switch"
+        role="radiogroup"
+        aria-label="Lesson format"
+      >
+        <button role="radio" aria-checked="true" data-format="individual">
+          Individual
+        </button>
+        <button role="radio" aria-checked="false" data-format="group">
+          Group club
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="price-grid js-price-row js-reveal"
+      data-reveal-at="0.18"
+      data-placeholder="sample prices, confirm before launch"
+    >
+      <article class="plan">
+        <h3>Single lesson</h3>
+        <p class="plan-note">Try the pace, no commitment</p>
+        <p class="price">
+          <span class="cur">€</span
+          ><span
+            class="amt js-price-figure"
+            data-individual="25"
+            data-group="12"
+            >25</span
+          ><span class="per">/ 50 min</span>
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>1 lesson of
+            50 minutes
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Lesson
+            materials included
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Valid for 30
+            days
+          </li>
+        </ul>
+        <a
+          class="btn btn-outline btn-pill"
+          href="#trial"
+          data-plan="a single lesson"
+          >Book a single lesson</a
+        >
+      </article>
+      <article class="plan plan-featured js-price-featured">
+        <p class="plan-badge">Most popular</p>
+        <h3>10 lessons</h3>
+        <p class="plan-note">The best start for steady progress</p>
+        <p class="price">
+          <span class="cur">€</span
+          ><span
+            class="amt js-price-figure"
+            data-individual="22"
+            data-group="10"
+            >22</span
+          ><span class="per">/ 50 min</span>
+        </p>
+        <p class="plan-total">
+          €<span class="js-price-figure" data-individual="220" data-group="100"
+            >220</span
+          >
+          for the package
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>10 lessons
+            of 50 minutes
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Personal
+            learning plan
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Monthly
+            progress report
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Valid for 3
+            months
+          </li>
+        </ul>
+        <a class="btn btn-green btn-pill" href="#trial" data-plan="10 lessons"
+          >Book 10 lessons</a
+        >
+      </article>
+      <article class="plan">
+        <h3>20 lessons</h3>
+        <p class="plan-note">For exams and intensive goals</p>
+        <p class="price">
+          <span class="cur">€</span
+          ><span class="amt js-price-figure" data-individual="19" data-group="9"
+            >19</span
+          ><span class="per">/ 50 min</span>
+        </p>
+        <p class="plan-total">
+          €<span class="js-price-figure" data-individual="380" data-group="180"
+            >380</span
+          >
+          for the package
+        </p>
+        <ul class="ticks js-reveal">
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>20 lessons
+            of 50 minutes
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Everything
+            in 10 lessons
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Exam
+            preparation materials
+          </li>
+          <li>
+            <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-check"></use></svg>Valid for 6
+            months
+          </li>
+        </ul>
+        <a class="btn btn-outline btn-pill" href="#trial" data-plan="20 lessons"
+          >Book 20 lessons</a
+        >
+      </article>
+    </div>
+    <p class="price-foot">
+      Group clubs have 4–6 learners. Prices are the same for all eight
+      languages.
+    </p>
+  </div>
+</section>
+
+      <section
+  class="section reviews-section"
+  id="reviews"
+  aria-labelledby="reviews-title"
+>
+  <div class="container">
+    <div class="center-head js-reveal" data-reveal-at="0">
+      <svg class="spark spark-l" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+      <h2 id="reviews-title">What our students say</h2>
+      <svg class="spark spark-r" aria-hidden="true">
+        <use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-spark"></use>
+      </svg>
+    </div>
+    <div
+      class="carousel js-reviews"
+      aria-roledescription="carousel"
+      aria-label="Student reviews"
+    >
+      <div
+        class="review-track js-reviews-track"
+        data-placeholder="sample reviews, replace with real student feedback before launch"
+        tabindex="0"
+      >
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-sarah@2x-7e42de57.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “Emma’s lessons are engaging and fun. My English has improved so
+            much in three months.”
+          </blockquote>
+          <figcaption>
+            <strong>Sarah M.</strong><span>English · B2</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-david@2x-eff70ac3.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “Patient, structured and truly inspiring. German grammar finally
+            makes sense to me.”
+          </blockquote>
+          <figcaption>
+            <strong>David K.</strong><span>German · A2</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-anna@2x-1b496d7f.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “The conversation club made me brave. I finally speak Spanish
+            without fear.”
+          </blockquote>
+          <figcaption>
+            <strong>Anna L.</strong><span>Spanish · B1</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-laura@2x-28349d0e.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “I moved to Prague for work and Tereza got me through the Czech
+            cases with a smile. Now I chat with my neighbours.”
+          </blockquote>
+          <figcaption>
+            <strong>Laura P.</strong><span>Czech · A2</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-marco@2x-59e226cd.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “Daniel’s system for characters is brilliant. After four months I
+            can read menus and short messages in Chinese.”
+          </blockquote>
+          <figcaption>
+            <strong>Marco R.</strong><span>Chinese · A1</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-chloe@2x-a1d86d36.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “I passed my DELF B2 on the first try. Julien’s pronunciation drills
+            made all the difference.”
+          </blockquote>
+          <figcaption>
+            <strong>Chloé V.</strong><span>French · B2</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-elena@2x-ee7cbb41.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “Flexible lesson times are a lifesaver with two kids. I book early
+            mornings and never miss a week.”
+          </blockquote>
+          <figcaption>
+            <strong>Elena S.</strong><span>Italian · A2</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-tomas@2x-60e4354b.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “The listening lessons with real podcasts trained my ear fast. I now
+            watch German series without subtitles.”
+          </blockquote>
+          <figcaption>
+            <strong>Tomáš H.</strong><span>German · B1</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-katarina@2x-fac03aa8.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “I was shy to speak Japanese at all. The small club felt safe and
+            now I order sushi like a pro.”
+          </blockquote>
+          <figcaption>
+            <strong>Katarina N.</strong><span>Japanese · A1</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+        <figure class="review js-reveal">
+          <img
+            src="/Englishexelence/assets/reviews-pavel@2x-825bd404.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <blockquote>
+            “Business English with Emma helped me prepare for interviews. I got
+            the job in a London company.”
+          </blockquote>
+          <figcaption>
+            <strong>Pavel D.</strong><span>English · C1</span>
+          </figcaption>
+          <span class="stars" role="img" aria-label="5 out of 5"
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+            ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-star"></use></svg
+          ></span>
+        </figure>
+      </div>
+      <div class="carousel-nav">
+        <button
+          class="car-btn car-btn-prev js-reviews-prev"
+          aria-label="Previous reviews"
+        >
+          <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg>
+        </button>
+        <div
+          class="car-dots js-reviews-dots"
+          role="tablist"
+          aria-label="Choose review"
+        ></div>
+        <button class="car-btn js-reviews-next" aria-label="Next reviews">
+          <svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-arrow"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section class="section trial-section" id="trial" aria-labelledby="trial-title">
+  <div class="container">
+    <div class="trial-banner">
+      <div class="trial-info js-trial-info js-reveal" data-reveal-at="0.35">
+        <p class="hand-note hand-light js-trial-note" aria-hidden="true">
+          Start your <span class="script-word js-trial-note-word">language</span
+          ><br />journey today!
+        </p>
+        <h2 id="trial-title">Book your free trial lesson</h2>
+        <p>
+          In 30 minutes your teacher will check your level, talk about your
+          goals and suggest a plan. It is free and you are not signing up for
+          anything.
+        </p>
+        <ul class="trial-steps js-reveal" data-reveal-at="0.35">
+          <li><b>1</b>Leave your details</li>
+          <li data-placeholder>
+            <b>2</b
+            ><span class="step-reply js-step-reply"
+              >We reply within 24 hours</span
+            >
+          </li>
+          <li><b>3</b>Meet your teacher online</li>
+        </ul>
+      </div>
+
+      <!-- Connect the form: add action="https://formspree.io/f/YOUR_ID" to the tag below.
+           Until then nothing is sent and the form says so (see js/trial-form-handler.js). -->
+      <form class="trial-form" id="trial-form" method="post">
+        <p class="plan-pick js-plan-pick" hidden>
+          <span
+            >Interested in <strong></strong>. The trial comes first and is
+            free.</span
+          >
+          <button type="button">Remove</button>
+        </p>
+        <input type="hidden" name="plan" value="" />
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="e.g. Anna Svobodová"
+              required
+            />
+            <p class="err" id="f-name-err">
+              Enter your name, so we know who to ask for.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-lang">Language</label>
+            <select
+              class="js-custom-select"
+              id="f-lang"
+              name="language"
+              required
+            >
+              <option value="">Select a language</option>
+              <option>English</option>
+              <option>German</option>
+              <option>Czech</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>Italian</option>
+              <option>Chinese</option>
+              <option>Japanese</option>
+            </select>
+            <p class="err" id="f-lang-err">Choose the language to learn.</p>
+          </div>
+        </div>
+        <fieldset class="field field-tight">
+          <legend>How should we reply?</legend>
+          <div class="levels levels-4 js-choices">
+            <label
+              ><input type="radio" name="reply_by" value="Email" checked /><span
+                >Email</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="Phone call" /><span
+                >Phone call</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="WhatsApp" /><span
+                >WhatsApp</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="reply_by" value="Telegram" /><span
+                >Telegram</span
+              ></label
+            >
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-contact">Your email, phone number or username</label>
+          <input id="f-contact" name="contact" type="text" required />
+          <p class="err" id="f-contact-err"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Student’s level <span class="opt">(optional)</span></legend>
+          <div class="levels levels-4 js-choices">
+            <label
+              ><input type="radio" name="level" value="Beginner" /><span
+                >Beginner</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Intermediate" /><span
+                >Intermediate</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Advanced" /><span
+                >Advanced</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="level" value="Not sure" /><span
+                >Not sure</span
+              ></label
+            >
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-format">Lesson format</label>
+          <select class="js-custom-select" id="f-format" name="format">
+            <option>Not sure yet</option>
+            <option>Individual lessons</option>
+            <option>Group club</option>
+          </select>
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label
+            >Leave this empty
+            <input name="_gotcha" type="text" tabindex="-1" autocomplete="off"
+          /></label>
+        </div>
+        <div class="form-status js-form-status" role="alert" hidden></div>
+        <!-- delete this noscript block once the form has an action: it then works without JavaScript too -->
+        <noscript
+          ><p class="form-status">
+            JavaScript is off, so this form cannot be sent yet. Write to
+            <a href="mailto:hello@lingvaexcellence.com"
+              >hello@lingvaexcellence.com</a
+            >
+            instead.
+          </p></noscript
+        >
+        <button class="btn btn-green btn-pill btn-lg btn-block" type="submit">
+          Book my free lesson
+        </button>
+        <p class="form-note">
+          By sending the form you agree to be contacted about your trial lesson.
+        </p>
+      </form>
+
+      <div class="trial-reply" id="trial-reply" hidden>
+        <p class="reply-hello">
+          <span data-reply="hello"></span>, <span data-reply="name"></span>!
+        </p>
+        <h3 tabindex="-1">
+          Your free <span data-reply="language"></span> trial is requested.
+        </h3>
+        <p class="reply-next" data-reply="next"></p>
+        <dl data-reply="list">
+          <div>
+            <dt>Level</dt>
+            <dd data-reply="level"></dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd data-reply="format"></dd>
+          </div>
+          <div>
+            <dt>Interested in</dt>
+            <dd data-reply="plan"></dd>
+          </div>
+        </dl>
+        <button class="btn btn-outline btn-pill" type="button">
+          Back to the form
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </main>
+    <footer class="site-footer js-footer" id="contact">
+  <div class="container footer-row">
+    <a class="logo js-logo" href="#top">
+      <span class="logo-mark"
+        ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-book"></use></svg
+      ></span>
+      <span class="logo-text">
+        <span class="logo-name">lingva<b>excellence</b>.</span>
+        <span class="logo-sub">Online language school</span>
+      </span>
+    </a>
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="#about">About us</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#trial">Free trial</a></li>
+      </ul>
+    </nav>
+    <div class="footer-side">
+      <ul class="contact-list" data-placeholder="sample contact details">
+        <li>
+          <a href="mailto:hello@lingvaexcellence.com"
+            >hello@lingvaexcellence.com</a
+          >
+        </li>
+        <li><a href="tel:+420123456789">+420 123 456 789</a></li>
+      </ul>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-facebook"></use></svg
+        ></a>
+        <a href="#" aria-label="Instagram"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-instagram"></use></svg
+        ></a>
+        <a href="#" aria-label="YouTube"
+          ><svg><use href="/Englishexelence/assets/icons-4ecd173e.svg#icon-youtube"></use></svg
+        ></a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>
+      © <span class="js-current-year">2026</span> Lingvaexcellence. All rights
+      reserved. · <a href="#">Privacy policy</a> · <a href="#">Terms</a>
+    </p>
+    <p class="sample-note">
+      Teacher profiles, reviews, prices, service terms and contact details on
+      this page are sample content.
+    </p>
+  </div>
+  <div class="container footer-mark-wrap" aria-hidden="true">
+    <p class="footer-mark">lingva<b>excellence</b>.</p>
+  </div>
+</footer>
+
+
+    
+  </body>
+</html>
